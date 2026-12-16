@@ -1,0 +1,625 @@
+/* =========================================================
+   VELARIYA v3 — раскладка и стиль Juice + наши эффекты (09–10.12.2026)
+   Живое небо и галактика (velariya-sky.js), погружение первого экрана,
+   VELARIYA из 3D-букв, феникс, карты Уэйта, свеча, видео, кнопки-призмы.
+   Всё бесплатно: CSS + SVG + чистый JS.
+   ========================================================= */
+:root {
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);
+  --ease-prism: cubic-bezier(.77, 0, .175, 1);
+}
+
+/* Без горизонтальной прокрутки на телефоне (у Juice туманности и отзывы выходят за край экрана) */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+/* ---------- Живое небо под всем сайтом ---------- */
+#skyCanvas, #skyCanvasBg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: block; }
+#skyCanvasBg { background: #1b1214; }
+
+/* Плёночное зерно */
+.fx-grain { position: relative; isolation: isolate; }
+.fx-grain::after {
+  content: ""; position: absolute; inset: -50%; z-index: 0; pointer-events: none;
+  opacity: .035; /* без mix-blend-mode: смешивание пересчитывало весь первый экран каждый кадр */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: fxGrain 1s steps(7) infinite;
+}
+.fx-grain > * { position: relative; z-index: 1; }
+@keyframes fxGrain {
+  0% { transform: translate(0, 0); } 15% { transform: translate(-4%, 3%); } 30% { transform: translate(3%, -5%); }
+  45% { transform: translate(-6%, -2%); } 60% { transform: translate(5%, 4%); } 75% { transform: translate(-2%, 6%); } 100% { transform: translate(2%, -3%); }
+}
+
+/* Мерцающие золотые искры */
+.fx-spark {
+  position: absolute; width: 4px; height: 4px; border-radius: 50%; pointer-events: none; z-index: 4;
+  background: var(--gold-light); box-shadow: 0 0 8px 2px rgba(243, 227, 195, .55);
+  animation: fxTwinkle 1.4s cubic-bezier(.37, 0, .63, 1) infinite alternate;
+}
+@keyframes fxTwinkle { from { opacity: .15; transform: scale(.6); } to { opacity: 1; transform: scale(1.15); } }
+
+/* ---------- Первый экран: погружение в галактику ---------- */
+.hero.hero-stage { position: relative; }
+.hero-stage .hero-pin { position: relative; }
+.hero-layer, .hero-stage .hero-arch { will-change: transform; }
+/* Галактика рисуется на небе внутри арки: свой циферблат Juice прячем, фон арки делаем прозрачнее */
+.hero-stage .zodiac-svg { display: none; }
+.hero-stage .hero-arch { background: radial-gradient(circle at 50% 42%, rgba(201, 138, 123, .08) 0%, rgba(14, 10, 9, .12) 70%, rgba(14, 10, 9, .25) 100%); }
+.hero-stage .hero-arch-glow { opacity: .55; }
+.hero-copy { will-change: opacity, transform; }
+
+.hero-stage.is-pinned { height: 260vh; padding: 0; }
+.hero-stage.is-pinned .hero-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.hero-stage.is-pinned .hero-pin > .container { width: 100%; }
+.hero-stage.is-pinned .scroll-cue { display: none; }
+.hero-stage.is-pinned .hero-arch { height: min(540px, 70vh); }
+
+.hero-final {
+  position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; opacity: 0; pointer-events: none; padding: 0 24px;
+}
+.hero-final-tag {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(44px, 7vw, 104px); line-height: 1; letter-spacing: .04em; text-transform: uppercase; margin: 0;
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.hero-final-sub { margin: 18px 0 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--milk); }
+
+/* ---------- VELARIYA из 3D-букв: появление и оборот при наведении ---------- */
+.hero-wordmark-wrap { overflow: visible; }
+.hero-title { perspective: 600px; white-space: nowrap; }
+.hero-title.is-split { background: none; -webkit-text-fill-color: initial; }
+.hero-title .ch {
+  display: inline-block; transform-origin: 50% 50% -.3em; backface-visibility: hidden; cursor: default;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.js-motion .hero-title .ch { opacity: 0; transform: rotateX(90deg); animation: fxLetterIn .9s var(--ease-expo) forwards; animation-delay: calc(var(--i) * 60ms + 150ms); }
+@keyframes fxLetterIn { to { opacity: 1; transform: rotateX(0); } }
+.hero-title .ch.is-spinning { animation: fxLetterSpin .9s var(--ease-expo) both !important; opacity: 1; }
+@keyframes fxLetterSpin { from { transform: rotateX(0); } to { transform: rotateX(360deg); } }
+
+/* ---------- Феникс оживает ---------- */
+.phoenix-wrap { position: relative; display: inline-block; line-height: 0; cursor: pointer; }
+.phoenix { width: 100%; height: auto; overflow: visible; transition: filter .4s ease; display: block; }
+.phoenix .phx-part { transform-box: view-box; }
+.phoenix .phx-wing-l { transform-origin: 262px 232px; }
+.phoenix .phx-wing-r { transform-origin: 356px 232px; }
+.phoenix .phx-halo { transform-origin: 320px 120px; }
+.phoenix .phx-fly { transform-origin: 320px 280px; }
+.phoenix.is-alive { filter: sepia(.55) saturate(1.7) brightness(1.12) drop-shadow(0 0 14px rgba(243, 227, 195, .85)); }
+.phx-particle { position: absolute; pointer-events: none; z-index: 20; }
+.phx-particle.spark { width: 4px; height: 4px; border-radius: 50%; background: #F6E2B6; box-shadow: 0 0 8px 2px rgba(243, 227, 195, .8); }
+.phx-particle.feather { width: 6px; height: 14px; border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%; background: linear-gradient(180deg, #F3DDB0, #C98A7B); opacity: .9; }
+.phx-ring { position: absolute; left: 50%; top: 45%; width: 80%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(243, 227, 195, .8); pointer-events: none; z-index: 19; }
+.header-logo.phoenix-wrap, .footer-logo.phoenix-wrap { height: auto; }
+.hero-bird.phoenix-wrap { height: auto; }
+.about-bird.phoenix-wrap { height: auto; display: block; }
+
+/* ---------- Карты Уэйта в арке: случайная карта из 78 ---------- */
+.tarot-back { cursor: pointer; perspective: 900px; background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important;
+  transition: transform .7s var(--ease-expo); }
+.tarot-back .tb-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease-prism); }
+.tarot-back .tb-face { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* Рубашка — один в один как у Juice */
+.tarot-back .tb-back {
+  background-color: #211714; border: 1px solid rgba(212, 180, 131, .55); box-shadow: 0 14px 32px rgba(14, 10, 9, .65); padding: 7px;
+  background-image: repeating-linear-gradient(45deg, rgba(212, 180, 131, .07) 0px, rgba(212, 180, 131, .07) 1px, transparent 1px, transparent 7px);
+}
+.tarot-back .tb-front { transform: rotateY(180deg); background: #f4ead9; border: 1px solid rgba(243, 227, 195, .9);
+  box-shadow: 0 0 0 1px rgba(212, 180, 131, .5), 0 24px 50px -12px rgba(0, 0, 0, .7), 0 0 40px -6px rgba(243, 227, 195, .55); }
+.tarot-back .tb-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tarot-back.is-open { transform: rotate(0deg) scale(1.55) !important; z-index: 9; }
+.tarot-back.is-open .tb-inner { transform: rotateY(180deg); }
+.tarot-back:not(.is-open):hover .tb-inner { transform: rotateY(-12deg); }
+
+/* ---------- Живая свеча слева внизу ---------- */
+.hero-torch { position: absolute; left: clamp(8px, 2.2vw, 40px); bottom: 0; z-index: 2; pointer-events: none; }
+.hero-stage.is-pinned .hero-torch { bottom: 40px; }
+.hero-candle { width: clamp(92px, 8.4vw, 136px); aspect-ratio: 260 / 502; }
+.hero-candle .candle-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.hero-candle .candle-video.is-mp4 { mix-blend-mode: screen; }
+.candle-glow { position: absolute; left: 50%; top: 22%; width: 340%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 170, 90, .22), rgba(255, 140, 60, .06) 45%, transparent 70%); animation: tfGlow 2.3s ease-in-out infinite alternate; }
+@keyframes tfGlow { 0% { opacity: .75; transform: translate(-50%, -50%) scale(.96); } 60% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); } 100% { opacity: .85; transform: translate(-50%, -50%) scale(.99); } }
+
+/* ---------- Карточки тем: видео жизненных ситуаций под текстом ---------- */
+.flip-card-front.has-topic-video { overflow: hidden; }
+.flip-card-front .topic-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; border-radius: inherit; z-index: 0; }
+.flip-card-front .topic-video-tint { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 10, 9, .35) 0%, rgba(14, 10, 9, .55) 45%, rgba(14, 10, 9, .88) 100%); }
+.flip-card-front.has-topic-video > div, .flip-card-front.has-topic-video > .topic-hint { position: relative; z-index: 2; }
+.flip-card-front.has-topic-video > .badge-often { z-index: 3; }
+.flip-card-front.has-topic-video .topic-desc { text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+
+/* ---------- «Подход»: окно с видео «Справедливость» ---------- */
+.portrait-video {
+  position: absolute; right: -46px; bottom: -40px; width: 38%; margin: 0; z-index: 4; overflow: hidden; aspect-ratio: 9 / 14;
+  border-radius: 999px 999px 16px 16px; border: 1px solid rgba(212, 180, 131, .6); background: #1e1512;
+  box-shadow: 0 30px 70px -25px rgba(0, 0, 0, .65), 0 0 50px -15px rgba(212, 180, 131, .35);
+}
+.portrait-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portrait-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(14, 10, 9, .75)); }
+.portrait-video figcaption { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 2; text-align: center; font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--milk); }
+
+/* ---------- Пример из практики: видео открывает разбор ---------- */
+.case-video {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 7; margin: 28px 0 0; padding: 0;
+  border: 1px solid rgba(212, 180, 131, .45); border-radius: 22px; overflow: hidden; background: #1e1512; cursor: pointer;
+  box-shadow: var(--shadow-glass);
+}
+.case-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transition: transform 1.2s var(--ease-expo); }
+.case-video-tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 10, 9, .05) 30%, rgba(14, 10, 9, .72)); }
+.case-video-label { position: absolute; left: 24px; bottom: 22px; }
+.case-video-plus { position: relative; display: block; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  box-shadow: 0 0 0 0 rgba(243, 227, 195, .5); animation: casePulse 3.2s ease-out infinite; transition: transform .45s var(--ease-expo); }
+.case-video-plus::before, .case-video-plus::after { content: ""; position: absolute; left: 50%; top: 50%; background: #fff; border-radius: 2px; transform: translate(-50%, -50%); }
+.case-video-plus::before { width: 14px; height: 2px; } .case-video-plus::after { width: 2px; height: 14px; }
+.case-card.open .case-video-plus { transform: rotate(45deg); animation: none; }
+@keyframes casePulse { 0% { box-shadow: 0 0 0 0 rgba(243, 227, 195, .5); } 70% { box-shadow: 0 0 0 16px rgba(243, 227, 195, 0); } 100% { box-shadow: 0 0 0 0 rgba(243, 227, 195, 0); } }
+@media (hover: hover) and (pointer: fine) { .case-video:hover video { transform: scale(1.03); } }
+.case-video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- Кнопки-призмы: при наведении поворачиваются гранями ---------- */
+.prism { position: relative; perspective: 20rem; background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.prism .prism-sizer { visibility: hidden; display: inline-flex; align-items: center; gap: 8px; }
+.prism .prism-inner { position: absolute; inset: 0; transform-style: preserve-3d; --apo: calc(var(--h, 46px) * .2887);
+  transform: translateZ(calc(-1 * var(--apo))) rotateX(var(--angle, 0deg)); transition: transform 1s var(--ease-expo) var(--delay, 0ms); }
+.prism .face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 40px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid transparent; }
+.prism .face-0 { transform: rotateX(0deg) translateZ(var(--apo)); }
+.prism .face-1 { transform: rotateX(-120deg) translateZ(var(--apo)); }
+.prism .face-2 { transform: rotateX(-240deg) translateZ(var(--apo)); }
+.btn-primary.prism .face-0 { background: var(--rose); color: var(--milk); box-shadow: var(--glow-rose); }
+.btn-secondary.prism .face-0 { border-color: rgba(212, 180, 131, .45); color: var(--milk); }
+.btn.prism .face-1 { background: var(--gold-light); color: #2B201C; }
+.btn.prism .face-2 { background: #2B201C; color: var(--gold-light); border-color: rgba(212, 180, 131, .6); }
+.header-nav a.prism { padding: 4px 10px; border-radius: 30px; }
+.header-nav a.prism::after { display: none; }
+.header-nav a.prism .face { border-radius: 30px; }
+.header-nav a.prism .face-1 { background: var(--gold-light); color: #2B201C; }
+.header-nav a.prism .face-2 { background: #2B201C; color: var(--gold-light); }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 960px) {
+  .portrait-video { right: -10px; bottom: -28px; width: 34%; }
+  .hero-candle { width: 50px; }
+  .hero-stage .hero-torch { left: auto; right: 14px; bottom: auto; top: 24px; }
+}
+@media (max-width: 720px) {
+  .portrait-video { right: 0; }
+  .case-video { aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-grain::after, .fx-spark, .candle-glow, .case-video-plus { animation: none !important; }
+  .prism .prism-inner, .tarot-back .tb-inner { transition: none !important; }
+}
+
+
+/* ===== Правки Андрея 10.12 ===== */
+/* 1. Птица на верхнем крае арки, как в v2 */
+.hero-arch > .hero-phoenix { position: absolute; left: 50%; top: -58px; width: 132px; height: auto; z-index: 7; transform: translateX(-50%); }
+@media (max-width: 720px) { .hero-arch > .hero-phoenix { top: -46px; width: 104px; } }
+
+/* 2. Подпись «Виктория» в левом нижнем углу, золотистым курсивом */
+.portrait-caption { left: 0; right: 0; bottom: 22px; z-index: 3; text-align: left; padding-left: 12%;
+  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-style: italic; font-weight: 400; letter-spacing: .04em; color: var(--gold-light); }
+
+/* 4. Отзывы: по 3 карточки целиком, бесконечная карусель */
+.reviews-track { --rev-n: 3; --rev-gap: 24px; gap: var(--rev-gap); will-change: transform; }
+.reviews-track .review-card { flex: 0 0 calc((100% - (var(--rev-n) - 1) * var(--rev-gap)) / var(--rev-n)); min-width: 0; padding: 30px 28px; }
+.reviews-track.no-anim { transition: none !important; }
+.reviews-track-wrap { touch-action: pan-y; }
+.reviews-dots { flex-wrap: wrap; }
+@media (max-width: 960px) { .reviews-track { --rev-n: 2; --rev-gap: 18px; } }
+@media (max-width: 640px) { .reviews-track { --rev-n: 1; --rev-gap: 14px; } .reviews-track .review-card { padding: 24px; } }
+
+/* 5. FAQ: наш заметный подсвеченный плюс */
+.faq-btn { border-radius: 16px; transition: background-color .25s ease; }
+.faq-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.faq-plus { position: relative; width: 40px; height: 40px; border-radius: 50%; font-size: 0 !important; color: var(--gold-light);
+  border: 1.5px solid rgba(212, 180, 131, .75); background: rgba(233, 207, 159, .12);
+  box-shadow: 0 6px 18px -8px rgba(212, 180, 131, .7);
+  transition: transform .45s cubic-bezier(.16,1,.3,1), background .25s ease, color .25s ease; }
+.faq-plus::before, .faq-plus::after { content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); }
+.faq-plus::before { width: 14px; height: 2px; }
+.faq-plus::after { width: 2px; height: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .faq-btn:hover { background: rgba(212, 180, 131, .07); }
+  .faq-btn:hover .faq-plus { background: linear-gradient(135deg, #F3E3C3, #D4B483); color: #1e1512; transform: scale(1.06); }
+}
+.faq-item.open .faq-plus { transform: rotate(45deg); background: linear-gradient(135deg, #F3E3C3, #D4B483); color: #1e1512; }
+.faq-item:not(.open) .faq-plus { animation: faqPulse 3.2s ease-out infinite; }
+.faq-item:nth-child(2) .faq-plus { animation-delay: .4s; } .faq-item:nth-child(3) .faq-plus { animation-delay: .8s; }
+.faq-item:nth-child(4) .faq-plus { animation-delay: 1.2s; } .faq-item:nth-child(5) .faq-plus { animation-delay: 1.6s; }
+.faq-item:nth-child(6) .faq-plus { animation-delay: 2s; }
+@keyframes faqPulse {
+  0% { box-shadow: 0 6px 18px -8px rgba(212,180,131,.7), 0 0 0 0 rgba(212,180,131,.45); }
+  60%, 100% { box-shadow: 0 6px 18px -8px rgba(212,180,131,.7), 0 0 0 12px rgba(212,180,131,0); }
+}
+@media (prefers-reduced-motion: reduce) { .faq-plus { animation: none !important; transition: none; } }
+
+/* 6. Контакты: фирменные карточки из v2 */
+.channels-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.channel-card { --ease-expo: cubic-bezier(.16,1,.3,1); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; border: 1px solid rgba(212,180,131,.25); }
+.channel-name { margin: 0 0 6px; font-size: 16px; line-height: 22px; font-weight: 500; }
+.channel-note { margin: 0; font-size: 14px; line-height: 20px; }
+.ch-tgc .channel-name { color: #2a1d18; } .ch-tgc .channel-note { color: #5b4a42; } .ch-tgc .ch-kicker { color: #1B87C4; }
+.ch-yt { background: linear-gradient(160deg, rgba(40, 28, 24, .92), rgba(22, 15, 13, .94)); }
+.ch-yt .channel-name { color: var(--milk); } .ch-yt .channel-note, .ch-yt .ch-kicker { color: var(--muted); }
+/* ---------- Контакты: фирменные карточки ---------- */
+.channels-grid .channel-card { position: relative; overflow: hidden; text-decoration: none; transition: transform .45s var(--ease-expo), box-shadow .35s ease, border-color .25s ease; }
+@media (hover: hover) and (pointer: fine) { .channels-grid .channel-card:hover { transform: translateY(-3px); } }
+.channels-grid .channel-card:active { transform: scale(.98); }
+.ch-go { margin-top: auto; padding-top: 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; display: inline-flex; gap: 8px; align-items: center; }
+.ch-go span { transition: transform .35s var(--ease-expo); }
+.channel-card:hover .ch-go span { transform: translateX(4px); }
+.ch-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+
+/* Telegram и WhatsApp: цвет бренда, объёмная иконка */
+.ch-brand { border: 0 !important; color: #fff; min-height: 196px; }
+.ch-brand .channel-name, .ch-brand .channel-note, .ch-brand .ch-go { color: #fff; }
+.ch-brand .channel-note { opacity: .9; }
+.ch-tg { background: linear-gradient(145deg, #37BBFE 0%, #229ED9 55%, #1B87C4 100%); box-shadow: 0 22px 40px -22px rgba(34, 158, 217, .9); }
+.ch-wa { background: linear-gradient(145deg, #3FE07A 0%, #25D366 45%, #128C7E 100%); box-shadow: 0 22px 40px -22px rgba(18, 140, 126, .9); }
+.ch-brand::before { content: ""; position: absolute; width: 180px; height: 180px; right: -60px; top: -70px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.35), rgba(255,255,255,0) 70%); pointer-events: none; }
+.ch-ico-wrap { width: 64px; height: 64px; margin-bottom: 16px; perspective: 400px; display: block; }
+.ch-ico-wrap .brand-ico { width: 100%; height: 100%; display: block; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .25)) drop-shadow(0 2px 0 rgba(255,255,255,.25));
+  animation: chFloat 3.6s ease-in-out infinite; transform-origin: 50% 60%; }
+.ch-wa .ch-ico-wrap .brand-ico { animation-delay: -1.8s; }
+@keyframes chFloat {
+  0%, 100% { transform: translateY(0) rotateY(0deg) rotateZ(0deg); }
+  25% { transform: translateY(-5px) rotateY(16deg) rotateZ(-3deg); }
+  50% { transform: translateY(-2px) rotateY(0deg) rotateZ(0deg); }
+  75% { transform: translateY(-6px) rotateY(-16deg) rotateZ(3deg); }
+}
+.ch-brand:hover .brand-ico { animation-duration: 1.6s; }
+
+/* Широкие карточки: Telegram-канал и YouTube */
+.ch-wide { grid-column: 1 / -1; }
+.ch-tgc { flex-direction: row !important; align-items: center; gap: 20px; border-color: rgba(34, 158, 217, .45) !important; background: linear-gradient(120deg, #ffffff 0%, #EEF8FD 100%) !important; }
+.ch-tgc .ch-go { margin: 0 0 0 auto; padding: 0; color: #1B87C4; white-space: nowrap; }
+.ch-avatar { position: relative; flex-shrink: 0; width: 84px; height: 84px; display: block; }
+.ch-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(34, 158, 217, .55), 0 14px 24px -12px rgba(0,0,0,.4); }
+.ch-badge { position: absolute; right: -4px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; background: #fff; padding: 2px; box-shadow: 0 4px 10px -4px rgba(0,0,0,.35); }
+.ch-badge .brand-ico { width: 100%; height: 100%; display: block; animation: chFloat 3.6s ease-in-out infinite; }
+.ch-tgc .channel-name { font-size: 20px; }
+.ch-yt { padding: 0 !important; border-color: rgba(255, 0, 0, .25) !important; }
+.ch-banner { display: block; aspect-ratio: 1280 / 203; background: #1e1512; overflow: hidden; }
+.ch-banner img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-expo); }
+.ch-yt:hover .ch-banner img { transform: scale(1.03); }
+.ch-yt-row { display: flex; align-items: center; gap: 16px; padding: 0 22px 20px; margin-top: -26px; position: relative; }
+.ch-avatar--sm { width: 72px; height: 72px; }
+.ch-avatar--sm img { box-shadow: 0 0 0 3px #fff, 0 10px 20px -10px rgba(0,0,0,.45); }
+.ch-yt .ch-text { padding-top: 30px; }
+.ch-yt .ch-go { margin: 30px 0 0 auto; padding: 0; color: #FF0000; white-space: nowrap; }
+.ch-yt-logo { width: 18px; height: 18px; }
+@media (max-width: 560px) {
+  .channels-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ch-brand { min-height: 168px; padding: 18px !important; }
+  .ch-ico-wrap { width: 50px; height: 50px; }
+  .ch-tgc { flex-wrap: wrap; } .ch-tgc .ch-go { margin: 0; width: 100%; }
+  .ch-yt-row { flex-wrap: wrap; } .ch-yt .ch-go { margin: 6px 0 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-ico { animation: none !important; } }
+.ch-tgc .ch-text, .ch-yt .ch-text { flex: 1; min-width: 0; }
+@media (max-width: 560px) {
+  .ch-tgc { gap: 14px; } .ch-tgc .ch-avatar { width: 64px; height: 64px; }
+  .ch-tgc .ch-go, .ch-yt .ch-go { flex-basis: 100%; margin: 4px 0 0; }
+  .ch-yt-row { gap: 12px; padding: 0 16px 18px; } .ch-avatar--sm { width: 58px; height: 58px; }
+  .ch-yt .ch-text { padding-top: 30px; }
+}
+@media (max-width: 960px) { .contacts-grid.channels-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .reviews-head { flex-wrap: wrap; align-items: flex-start; } .reviews-head > div:first-child { min-width: 0; flex: 1 1 100%; } }
+
+/* Пример: вертикальное видео целиком по центру, по бокам размытое продолжение кадра (правка 10.12) */
+.case-video { aspect-ratio: 16 / 8; }
+.case-video .case-video-bg { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover;
+  filter: blur(26px) brightness(.62) saturate(.9); transform: scale(1.05); object-position: 50% 45%; }
+.case-video video { inset: 0 auto 0 50%; width: auto; height: 100%; aspect-ratio: 432 / 820; object-fit: cover; object-position: 50% 50%;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 76%, transparent 100%); }
+@media (hover: hover) and (pointer: fine) { .case-video:hover video { transform: translateX(-50%) scale(1.03); } }
+@media (max-width: 720px) { .case-video { aspect-ratio: 4 / 5; } }
+
+/* «Решение за вами»: увеличение при наведении (на телефоне по нажатию), как у карт Таро (правка 11.12) */
+.portrait-video { cursor: zoom-in; transform-origin: 70% 75%; transition: transform .7s cubic-bezier(.16,1,.3,1), box-shadow .5s ease; }
+.portrait-video figcaption { transition: font-size .5s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .portrait-video:hover { transform: scale(2.1); z-index: 20; box-shadow: 0 40px 90px -20px rgba(0,0,0,.8), 0 0 60px -10px rgba(212,180,131,.45); }
+}
+.portrait-video.is-zoomed { transform: scale(2.1); z-index: 20; cursor: zoom-out; box-shadow: 0 40px 90px -20px rgba(0,0,0,.8), 0 0 60px -10px rgba(212,180,131,.45); }
+.portrait-video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 720px) { .portrait-video.is-zoomed { transform: scale(1.9); transform-origin: 80% 80%; } }
+@media (prefers-reduced-motion: reduce) { .portrait-video { transition: none; } }
+
+/* Темы: кадр каждого ролика подогнан под квадратную плашку, смысл виден (правка 11.12) */
+.flip-card-front .topic-video { opacity: .78; }
+.flip-card-front .topic-video-tint { background: linear-gradient(180deg, rgba(14,10,9,.82) 0%, rgba(14,10,9,.55) 38%, rgba(14,10,9,.18) 70%, rgba(14,10,9,.62) 100%); }
+.topic-video[data-src*="otnosheniya"] { object-position: 50% 52%; }
+.topic-video[data-src*="samorealizaciya"] { object-position: 50% 58%; }
+.topic-video[data-src*="vybor"] { object-position: 50% 32%; }
+.topic-video[data-src*="scenarii"] { object-position: 50% 55%; }
+.topic-video[data-src*="semya"] { object-position: 50% 30%; }
+.topic-video[data-src*="dengi"] { object-position: 50% 92%; }
+
+/* Формат ответа: живые мини-анимации по смыслу (правка 11.12) */
+.format-card { position: relative; overflow: hidden; }
+.fmt-scene { position: absolute; top: 12px; right: 12px; width: 100px; height: auto; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .8; pointer-events: none; }
+.format-card .format-title, .format-card .format-text { position: relative; }
+/* письменно: строки пишутся, перо движется */
+.fmt-write .fs-page { fill: rgba(243, 227, 195, .06); }
+.fmt-write .fs-ln { stroke-dasharray: 50; stroke-dashoffset: 50; animation: fsWrite 7s linear infinite; }
+.fmt-write .l2 { animation-delay: 1.1s; } .fmt-write .l3 { animation-delay: 2.2s; } .fmt-write .l4 { animation-delay: 3.3s; } .fmt-write .l5 { animation-delay: 4.4s; }
+@keyframes fsWrite { 0% { stroke-dashoffset: 50; opacity: 1; } 15%, 85% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.fmt-write .fs-nib { fill: var(--gold); stroke: none; }
+.fmt-write .fs-pen { animation: fsPen 7s linear infinite; }
+@keyframes fsPen {
+  0% { transform: translate(40px, 26px); } 15% { transform: translate(78px, 26px); }
+  16% { transform: translate(40px, 36px); } 31% { transform: translate(84px, 36px); }
+  32% { transform: translate(40px, 46px); } 47% { transform: translate(74px, 46px); }
+  48% { transform: translate(40px, 56px); } 63% { transform: translate(82px, 56px); }
+  64% { transform: translate(40px, 66px); } 79% { transform: translate(66px, 66px); }
+  90%, 100% { transform: translate(110px, 70px); opacity: 0; }
+}
+/* аудио: голосовое сообщение с волной */
+.fmt-audio .fs-bubble { fill: rgba(243, 227, 195, .06); }
+.fmt-audio .fs-play { fill: rgba(212, 180, 131, .18); }
+.fmt-audio .fs-tri { fill: var(--gold); stroke: none; }
+.fmt-audio .b { fill: var(--gold); stroke: none; transform-box: fill-box; transform-origin: 50% 50%; animation: fsWave 1.3s ease-in-out infinite; animation-delay: calc(var(--i) * -.11s); }
+@keyframes fsWave { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+.fmt-audio .fs-dot { fill: var(--rose); stroke: none; animation: fsBlink 1.6s ease-in-out infinite; }
+@keyframes fsBlink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+/* созвон: экран видеозвонка, точка «в эфире», волны звука */
+.fmt-call .fs-screen { fill: rgba(243, 227, 195, .06); }
+.fmt-call .fs-head, .fmt-call .fs-body { animation: fsNod 4s ease-in-out infinite; transform-box: view-box; }
+@keyframes fsNod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+.fmt-call .fs-pip { fill: rgba(212, 180, 131, .16); }
+.fmt-call .fs-live { fill: #e0564f; stroke: none; animation: fsBlink 1.4s ease-in-out infinite; }
+.fmt-call .fs-ring { animation: fsRing 2s ease-out infinite; }
+.fmt-call .r2 { animation-delay: .4s; }
+@keyframes fsRing { 0% { opacity: 0; } 30% { opacity: .9; } 100% { opacity: 0; } }
+@media (max-width: 960px) { .fmt-scene { width: 96px; } }
+@media (prefers-reduced-motion: reduce) { .fmt-scene * { animation: none !important; } .fmt-write .fs-ln { stroke-dashoffset: 0; } }
+
+/* Отзывы и «Стоимость»: приглушённые фоновые видео по смыслу (Pexels, правка 11.12) */
+.review-card.has-bg-video { position: relative; overflow: hidden; isolation: isolate; }
+.review-card .review-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .42; filter: saturate(.85); }
+.review-card.has-bg-video::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 14, 12, .86) 0%, rgba(20, 14, 12, .72) 55%, rgba(20, 14, 12, .45) 82%, rgba(20, 14, 12, .8) 100%); }
+.review-card.has-bg-video .review-quote { text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+.review-bg[data-src*="otz-rabota"] { object-position: 45% 50%; }
+.review-bg[data-src*="otz-legche"] { object-position: 52% 50%; }
+.review-bg[data-src*="otz-numerologiya"] { object-position: 40% 50%; }
+.review-bg[data-src*="otz-kanal."] { object-position: 50% 50%; }
+.price-card .price-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; opacity: .18; filter: saturate(.7); z-index: 0; pointer-events: none; }
+.price-card > *:not(.price-bg):not(.price-glow):not(.price-phone) { position: relative; z-index: 1; }
+.topic-video[data-src*="stock/dengi"] { object-position: 62% 50%; }
+
+/* «Стоимость»: анимация оплаты счёта в приложении (нейтральное приложение, без бренда банка), правка 11.12 */
+.price-phone { position: absolute; right: 7%; top: 50%; width: 220px; aspect-ratio: 9 / 18.5; transform: translateY(-50%) rotate(-6deg); z-index: 0;
+  opacity: .34; pointer-events: none; border-radius: 34px; padding: 9px; background: linear-gradient(160deg, #3a2a24, #140e0c);
+  box-shadow: 0 0 0 1px rgba(212, 180, 131, .45), 0 40px 80px -30px rgba(0, 0, 0, .8); font-family: var(--font-body); }
+.pp-screen { position: relative; height: 100%; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #f6efe6, #efe4d6); color: #2a1d18; }
+.pp-top { display: flex; justify-content: space-between; padding: 10px 16px 0; font-size: 10px; font-weight: 600; color: #5b4a42; }
+.pp-dots { letter-spacing: 1px; font-size: 6px; }
+.pp-stage { position: absolute; inset: 28px 0 0; }
+.pp-bill, .pp-done { position: absolute; inset: 0; padding: 14px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pp-bill p, .pp-done p { margin: 0; }
+.pp-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8a7368; }
+.pp-avatar { margin: 16px 0 8px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font: 500 22px/1 var(--font-display);
+  color: #fff; background: linear-gradient(135deg, #D4B483, #B07F70); }
+.pp-name { font-size: 15px; font-weight: 600; }
+.pp-phone { margin-top: 2px !important; font-size: 11.5px; color: #6d5a51; }
+.pp-for { margin-top: 14px !important; font-size: 10.5px; color: #8a7368; }
+.pp-sum { margin-top: 6px !important; font: 500 30px/1.1 var(--font-display); color: #2a1d18; }
+.pp-btn { position: relative; overflow: hidden; margin-top: auto; margin-bottom: 18px; width: 100%; padding: 11px 0; border-radius: 14px; font-size: 12px; font-weight: 600; color: #fff;
+  background: linear-gradient(135deg, #C98A7B, #A86A5C); box-shadow: 0 10px 18px -10px rgba(168, 106, 92, .9); animation: ppPress 8s infinite; }
+.pp-tap { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: rgba(255,255,255,.7); transform: scale(0); opacity: 0; animation: ppTap 8s infinite; }
+.pp-bill { animation: ppBill 8s infinite; }
+.pp-done { justify-content: center; opacity: 0; animation: ppDone 8s infinite; }
+.pp-check { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #8fc79a, #4f9a63); box-shadow: 0 12px 26px -12px rgba(79,154,99,.9); }
+.pp-check svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; animation: ppCheck 8s infinite; }
+.pp-ok { margin-top: 14px !important; font-size: 16px; font-weight: 600; }
+.pp-sum2 { margin-top: 4px !important; font: 500 24px/1.1 var(--font-display); }
+.pp-to { margin-top: 4px !important; font-size: 11.5px; color: #6d5a51; }
+.pp-msg { margin-top: 18px !important; font-size: 10.5px; line-height: 1.4; color: #8a7368; padding: 0 6px; }
+@keyframes ppPress { 0%, 40% { transform: scale(1); } 44% { transform: scale(.95); } 48%, 100% { transform: scale(1); } }
+@keyframes ppTap { 0%, 41% { transform: scale(0); opacity: 0; } 43% { opacity: .9; transform: scale(1); } 52% { transform: scale(14); opacity: 0; } 100% { opacity: 0; } }
+@keyframes ppBill { 0%, 50% { opacity: 1; transform: none; } 56%, 94% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: none; } }
+@keyframes ppDone { 0%, 52% { opacity: 0; transform: scale(.94); } 58%, 92% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+@keyframes ppCheck { 0%, 56% { stroke-dashoffset: 24; } 64%, 100% { stroke-dashoffset: 0; } }
+@media (max-width: 960px) { .price-phone { right: 4%; width: 180px; opacity: .22; } }
+@media (max-width: 720px) { .price-phone { right: -20px; top: 120px; transform: rotate(-6deg); width: 150px; opacity: .18; } }
+@media (prefers-reduced-motion: reduce) { .price-phone * { animation: none !important; } }
+/* телефон оплаты: отдельной колонкой справа, не под текстом */
+.price-phone { opacity: .82; right: 56px; top: 54%; width: 210px; }
+@media (min-width: 1101px) { .price-card .price-cols, .price-card .price-note, .price-card .price-divider { margin-right: 270px; } }
+@media (max-width: 1100px) {
+  .price-phone { position: relative; right: auto; top: auto; transform: rotate(-4deg); margin: 34px auto 6px; width: 200px; opacity: .9; }
+}
+
+/* ===================== Правки 11.12 (после сравнения v2 и v3) ===================== */
+
+/* 1. Темы: в покое видео приглушено, при наведении (на телефоне — когда карточка в центре экрана) становится ярким.
+      Текст внизу на тёмной подложке, верх карточки отдан картинке. Переворот — по нажатию. */
+.flip-card:hover .flip-card-inner { transform: none; }
+.flip-card.flipped .flip-card-inner, .flip-card.flipped:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front.has-topic-video { justify-content: flex-end; gap: 8px; }
+.flip-card-front .topic-video { opacity: .28; transform: scale(1.001); transition: opacity .6s ease, transform 1.2s var(--ease-expo, cubic-bezier(.16,1,.3,1)); }
+.flip-card-front .topic-video-tint { background: linear-gradient(180deg, rgba(14,10,9,.25) 0%, rgba(14,10,9,.05) 28%, rgba(14,10,9,.45) 50%, rgba(14,10,9,.9) 74%, rgba(14,10,9,.96) 100%); }
+.flip-card:hover .topic-video, .flip-card.is-lit .topic-video, .flip-card:focus-visible .topic-video { opacity: 1; transform: scale(1.06); }
+.flip-card-front.has-topic-video .topic-title { font-size: 25px; }
+.flip-card-front.has-topic-video .topic-desc { margin-top: 8px; font-size: 14px; line-height: 21px; opacity: .92; }
+.flip-card-front.has-topic-video .topic-hint { color: var(--gold-light); opacity: .85; }
+@media (min-width: 961px) { .flip-card { height: 340px; } }
+@media (prefers-reduced-motion: reduce) { .flip-card-front .topic-video { transition: none; transform: none !important; } }
+
+/* 2. Стоимость: светлая молочная карточка с золотой рамкой, выделяется на тёмном фоне, как в v2 */
+.glass.price-card { background: linear-gradient(180deg, #F7EFE5 0%, #EFE3D3 100%); border: 1px solid rgba(169,130,90,.55);
+  box-shadow: 0 0 0 6px rgba(212,180,131,.08), 0 30px 70px -20px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.7); }
+.price-card .price-glow { background: radial-gradient(circle, rgba(212,180,131,.35) 0%, transparent 70%); }
+.price-card .eyebrow { color: #A9825A; }
+.price-card .price-num.gold-gradient-text { background: linear-gradient(135deg, #B88A5A 0%, #8A5A3C 55%, #6B4330 100%); -webkit-background-clip: text; background-clip: text; color: #8A5A3C; }
+.price-card .price-unit, .price-card .price-col-title { color: #3A2A24; }
+.price-card .price-list li, .price-card .price-note { color: #4A3830; opacity: 1; }
+.price-card .price-list li::before { color: #B07F70; }
+.price-card .price-divider { background-color: rgba(169,130,90,.35); }
+.price-card .price-small { color: #8A7368; }
+.price-card .btn-secondary { color: #3A2A24; border-color: rgba(122,90,70,.55); }
+.price-card .btn-secondary.prism .face-0 { color: #3A2A24; border-color: rgba(122,90,70,.55); }
+.price-card .btn-secondary:hover { background-color: rgba(122,90,70,.08); border-color: #7A5A46; }
+.price-card .price-bg { opacity: .07; }
+
+/* 3. Телефон: плавающая кнопка «Написать» — меньше и только после первого экрана, прячется у других кнопок */
+@media (max-width: 1100px) {
+  .mobile-float-cta { height: 40px; padding: 0 18px; font-size: 13px; right: 14px; bottom: 14px;
+    opacity: 0; transform: translateY(18px) scale(.96); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+  .mobile-float-cta.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+/* 4. Телефон: свеча не наползает на VELARIYA — стоит справа над заголовком, рядом с короткой строкой «онлайн» */
+@media (max-width: 960px) {
+  .hero-candle { width: 40px; }
+  .hero-stage .hero-torch { top: 6px; right: 10px; }
+}
+
+/* ===================== Правки 11.12, раунд по аудиту ===================== */
+
+/* Блок «Что вы получите в итоге» */
+.result-section { padding-top: 112px; }
+.result-sub { max-width: 720px; margin: 18px auto 0; text-align: center; font-family: var(--font-display); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--gold-light); }
+.result-grid { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: none; }
+.result-card { position: relative; border-radius: 20px; padding: 30px 26px 30px; overflow: hidden; transition: transform .5s var(--ease-expo, cubic-bezier(.16,1,.3,1)), border-color .4s ease; }
+.result-card::before { content: ""; position: absolute; left: 26px; right: 26px; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(243,227,195,.7), transparent); }
+.result-card:hover { transform: translateY(-6px); border-color: rgba(212,180,131,.5); }
+.result-num { display: block; font-family: var(--font-display); font-size: 54px; line-height: 1; font-weight: 500; letter-spacing: .02em;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold); }
+.result-title { margin-top: 18px; font-family: var(--font-display); font-size: 25px; line-height: 1.15; font-weight: 500; color: var(--milk); }
+.result-text { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--milk); opacity: .9; }
+@media (max-width: 1100px) { .result-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) {
+  .result-section { padding-top: 80px; }
+  .result-sub { font-size: 20px; }
+  .result-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
+  .result-card { padding: 24px 22px; display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; }
+  .result-num { font-size: 42px; grid-row: span 2; }
+  .result-title { margin-top: 2px; font-size: 23px; }
+  .result-text { grid-column: 2; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .result-card { transition: none; } .result-card:hover { transform: none; } }
+
+/* Читаемость на телефоне: основной текст не меньше 16 px, подписи 14 px и светлее */
+@media (max-width: 720px) {
+  .hero-text, .topics-sub, .topics-note, .ribbon-card, .topic-desc, .approach-item-text, .timeline-text, .format-sub, .format-text,
+  .result-text, .price-list li, .price-note, .case-text, .about-section li, .review-quote, .faq-answer-inner, .contacts-intro,
+  .channel-note, .form-note, .footer-desc { font-size: 16px !important; line-height: 1.6 !important; }
+  .about-section span:not([class]) { font-size: 16px; }
+  .review-attr, .price-small, .case-small, .about-disclaimer, .reviews-small, .hero-arch-caption, .footer-bottom { font-size: 14px !important; }
+  .flip-card-front.has-topic-video .topic-desc { font-size: 16px !important; line-height: 1.5 !important; }
+}
+/* «Формат ответа»: текст был серым и мелким, теперь светлый */
+.format-text { color: var(--milk) !important; opacity: .92; }
+.format-sub { color: var(--milk); opacity: .92; }
+
+/* Блок «Обучение и опыт» (по реальным сертификатам) */
+.trust-section { padding-top: 112px; }
+.trust-stats { margin: 48px auto 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 18px 56px; }
+.trust-stat { display: flex; align-items: center; gap: 14px; }
+.trust-num { font-family: var(--font-display); font-size: 72px; line-height: .9; font-weight: 500;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold); }
+.trust-label { font-size: 14px; line-height: 1.4; color: var(--milk); opacity: .88; letter-spacing: .02em; }
+.trust-grid { margin-top: 56px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
+.trust-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.trust-list li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--hairline); font-size: 15px; line-height: 1.6; color: var(--milk); }
+.trust-list li:last-child { border-bottom: 1px solid var(--hairline); }
+.trust-list b { font-weight: 600; color: var(--gold-light); }
+.trust-year { font-family: var(--font-display); font-size: 20px; line-height: 1.3; color: var(--gold); }
+.cert-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cert-thumb { padding: 0; border: 1px solid rgba(212,180,131,.28); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; display: block; aspect-ratio: 1.414; transition: transform .45s var(--ease-expo, cubic-bezier(.16,1,.3,1)), box-shadow .45s ease, border-color .3s; box-shadow: 0 14px 30px -18px rgba(0,0,0,.8); }
+.cert-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cert-thumb:first-child { grid-column: span 2; }
+.cert-thumb:hover, .cert-thumb:focus-visible { transform: translateY(-4px) rotate(-.6deg); border-color: var(--gold); box-shadow: 0 22px 40px -18px rgba(0,0,0,.9), 0 0 0 1px rgba(243,227,195,.25); }
+.cert-lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 4vmin; background: rgba(10,7,6,.88); cursor: zoom-out; }
+.cert-lightbox[hidden] { display: none; }
+.cert-lightbox img { max-width: 92vw; max-height: 88vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 30px 80px rgba(0,0,0,.7); animation: certIn .35s var(--ease-expo, ease) both; }
+.cert-close { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(212,180,131,.5); background: rgba(43,32,28,.8); color: var(--milk); font-size: 26px; line-height: 1; cursor: pointer; }
+@keyframes certIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 960px) { .trust-grid { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 720px) {
+  .trust-section { padding-top: 80px; }
+  .trust-stats { gap: 18px 28px; margin-top: 32px; }
+  .trust-num { font-size: 56px; }
+  .trust-label { font-size: 14px; }
+  .trust-list li { grid-template-columns: 1fr; gap: 4px; font-size: 16px; }
+  .trust-year { font-size: 18px; }
+  .cert-gallery { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .cert-thumb, .cert-lightbox img { transition: none; animation: none; } }
+.trust-note { margin: 22px auto 0; max-width: 640px; text-align: center; font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.45; color: var(--gold-light); opacity: .9; }
+@media (max-width: 720px) { .trust-note { font-size: 18px; } }
+
+/* Отзывы по скриншотам (11.12): тема, подпись и кнопка «Скриншот» */
+.review-card { display: flex; flex-direction: column; }
+.review-tag { align-self: flex-start; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gold, #d9b26a); border: 1px solid rgba(217, 178, 106, .45); background: rgba(20, 14, 10, .45); }
+.review-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 14px; }
+.review-foot .review-attr { margin: 0; }
+.review-shot { flex: none; font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  color: var(--milk, #f4ece0); background: rgba(255, 255, 255, .06); border: 1px solid rgba(244, 236, 224, .35); transition: background .2s, border-color .2s; }
+.review-shot::before { content: "◱ "; color: var(--gold, #d9b26a); }
+.review-shot:hover, .review-shot:focus-visible { background: rgba(217, 178, 106, .18); border-color: rgba(217, 178, 106, .7); }
+.review-bg[data-src*="otz-god"] { object-position: 50% 50%; }
+
+/* Бегущая строка с фактами (11.12), идея с vitavirtus.com */
+.facts-marquee { position: relative; z-index: 2; overflow: hidden; padding: 16px 0; margin: 0;
+  border-top: 1px solid rgba(212, 180, 131, .35); border-bottom: 1px solid rgba(212, 180, 131, .35);
+  background: linear-gradient(90deg, rgba(18, 12, 9, .78), rgba(38, 26, 19, .82), rgba(18, 12, 9, .78));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.facts-track { display: flex; width: max-content; animation: factsRun 46s linear infinite; will-change: transform; }
+.facts-marquee:hover .facts-track { animation-play-state: paused; }
+.facts-list { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.facts-list li { flex: none; display: flex; align-items: baseline; gap: 8px; padding: 0 22px; white-space: nowrap; font-size: 16px; color: var(--milk); opacity: .92; }
+.facts-list li::after { content: "✦"; margin-left: 22px; color: var(--gold); font-size: 12px; opacity: .8; }
+.facts-list b { font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: .02em;
+  background: linear-gradient(180deg, #f3dfb4, #c9a063); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes factsRun { to { transform: translateX(-50%); } }
+@media (max-width: 720px) { .facts-marquee { padding: 12px 0; } .facts-list li { font-size: 15px; padding: 0 16px; } .facts-list li::after { margin-left: 16px; } .facts-list b { font-size: 19px; } .facts-track { animation-duration: 38s; } }
+@media (prefers-reduced-motion: reduce) { .facts-track { animation: none; width: auto; } .facts-list { flex-wrap: wrap; justify-content: center; row-gap: 8px; } .facts-list[aria-hidden] { display: none; } .facts-marquee { -webkit-mask-image: none; mask-image: none; } }
+
+/* Темы: на перевёрнутой карте клики получает оборот (кнопка «Разобрать мою ситуацию») */
+.flip-card.flipped .flip-card-front { pointer-events: none; }
+.flip-card-back { z-index: 5; }
+.flip-card-back .topic-link { position: relative; z-index: 6; cursor: pointer; }
+.form-card.is-picked { box-shadow: 0 0 0 2px rgba(212, 180, 131, .75), 0 10px 40px rgba(0, 0, 0, .35); transition: box-shadow .4s; }
+
+/* «Обучение и опыт» по разделам (11.12): текст и сертификаты рядом, на одной высоте */
+.trust-groups { margin-top: 56px; display: flex; flex-direction: column; }
+.trust-group { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: 36px 0; border-top: 1px solid var(--hairline); }
+.trust-group:last-of-type { border-bottom: 1px solid var(--hairline); }
+.tg-title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 34px; line-height: 1.1; color: var(--gold-light); letter-spacing: .02em; }
+.tg-sub { margin: 6px 0 18px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); opacity: .8; }
+.tg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tg-list li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.6; color: var(--milk); }
+.tg-list li::before { content: "✦"; position: absolute; left: 0; top: 1px; color: var(--gold); font-size: 11px; }
+.tg-list b { font-weight: 600; color: var(--gold-light); }
+.trust-group .cert-gallery { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.trust-group--2 .cert-gallery { grid-template-columns: repeat(2, 1fr); }
+.trust-group .cert-thumb:first-child { grid-column: auto; }
+.tg-note { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--milk); opacity: .8; }
+@media (max-width: 960px) { .trust-group { grid-template-columns: 1fr; gap: 22px; padding: 28px 0; } }
+@media (max-width: 720px) { .tg-title { font-size: 28px; } .tg-list li { font-size: 16px; } .trust-group .cert-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; } .tg-note { font-size: 16px; } }
+
+/* Телефон (12.12): карты на первом экране меньше и внутри арки, не перекрывают друг друга */
+@media (max-width: 720px) {
+  .hero-arch .tarot-card-back { width: 78px; height: 134px; padding: 5px; }
+  .hero-arch .tarot-card-circle { width: 26px; height: 26px; }
+  .hero-arch .tarot-1 { top: 64px; left: 10px; right: auto; bottom: auto; transform: rotate(-9deg); }
+  .hero-arch .tarot-2 { top: 92px; right: 10px; left: auto; bottom: auto; transform: rotate(8deg); }
+  .hero-arch .tarot-3 { bottom: 34px; right: 34px; left: auto; top: auto; transform: rotate(-6deg); }
+  .hero-arch .tarot-back.is-open { transform: rotate(0deg) scale(1.7) !important; }
+}
+/* Раскрытый пример консультации и ответы в «Частых вопросах» помещаются целиком */
+.case-card.open .case-body { max-height: 3000px; }
+.faq-item.open .faq-answer, .faq-item.active .faq-answer { max-height: 1200px; }
