@@ -1,4 +1,4 @@
-/* VELARIYA · страница «Продукты»: строит карточки из assets/js/products.js */
+/* VELARIYA · страница «Консультации»: строит карточки из assets/js/products.js */
 (function () {
   var P = window.VELARIYA_PRODUCTS || [], C = window.VELARIYA_CATEGORIES || [];
   var grid = document.getElementById('prodGrid'), filters = document.getElementById('prodFilters');
@@ -12,7 +12,7 @@
     var soon = p.status === 'soon';
     var price = p.price ? esc(p.price) + (p.priceNote ? '<small>· ' + esc(p.priceNote) + '</small>' : '') : (soon ? '' : '<small style="margin:0">' + esc(p.priceNote || 'цена по запросу') + '</small>');
     return '<article class="prod-card glass reveal-item' + (soon ? ' is-soon' : '') + '" data-cat="' + esc(p.cat) + '" data-id="' + esc(p.id) + '" id="' + esc(p.id) + '"' + (soon ? '' : ' tabindex="0" role="button"') + '>' +
-      (p.video ? '<video class="prod-video" data-src="' + esc(p.video) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '') +
+      (p.video ? '<video class="prod-video"' + (p.videoPos ? ' style="object-position:' + esc(p.videoPos) + '"' : '') + ' data-src="' + esc(p.video) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '') +
       '<span class="prod-tint" aria-hidden="true"></span>' +
       (p.card ? '<img class="prod-tarot" src="' + esc(p.card) + '" alt="" loading="lazy">' : '') +
       (soon ? '<span class="prod-badge">скоро</span>' : '') +
@@ -21,7 +21,7 @@
         '<h2 class="prod-title">' + esc(p.title) + (p.draft && !soon ? '<span class="prod-draft">черновик</span>' : '') + '</h2>' +
         '<p class="prod-tagline">' + esc(p.tagline) + '</p>' +
         (p.when ? '<p class="prod-when">' + esc(p.when) + '</p>' : '') +
-        (soon ? '' : '<div class="prod-foot"><span class="prod-price">' + price + '</span><span class="prod-more">Подробнее</span></div>') +
+        (soon ? '' : '<div class="prod-foot"><span class="prod-price">' + price + '</span><span class="prod-more">' + (p.go ? 'Перейти' : 'Подробнее') + '</span></div>') +
       '</div></article>';
   }).join('');
 
@@ -70,6 +70,7 @@
   function open(id) {
     var p = P.filter(function (x) { return x.id === id; })[0];
     if (!p || p.status === 'soon') return;
+    if (p.go) { location.href = p.go; return; }
     box.innerHTML =
       '<p class="eyebrow" style="margin-bottom:6px">' + esc(catName[p.cat] || '') + '</p>' +
       '<h3 class="gold-gradient-text">' + esc(p.title) + '</h3>' +
