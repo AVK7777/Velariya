@@ -32,11 +32,11 @@ window.VELARIYA_CATEGORIES = [
 
 window.VELARIYA_PRODUCTS = [
   {
-    id: 'glavnaya',
+    id: 'situaciya',
     cat: 'taro',
     status: 'active',
-    title: 'Главная консультация',
-    tagline: 'Разбор вашей ситуации · одна консультация — одна тема',
+    title: 'Консультация по вашей ситуации',
+    tagline: 'Одна консультация — одна тема',
     price: '25 000 ₸',
     priceNote: 'одна тема',
     when: '',
@@ -63,8 +63,8 @@ window.VELARIYA_PRODUCTS = [
     status: 'active',
     title: 'Годовой расклад',
     tagline: '12 месяцев · 12 сфер жизни',
-    price: '',
-    priceNote: 'цену назовёт Виктория',
+    price: '50 000 ₸',
+    priceNote: '',
     when: 'С 25 декабря по 19 января или в неделю до и после дня рождения',
     video: 'assets/video/stock/otz-god.mp4',
     card: 'assets/tarot/10-WheelOfFortune.webp',
