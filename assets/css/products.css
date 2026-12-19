@@ -1,5 +1,5 @@
 /* VELARIYA · страница «Продукты». Только своё; общий стиль берётся с главной. */
-.prod-hero { padding: 150px 0 40px; text-align: center; }
+.prod-hero { padding: 150px 0 10px; text-align: center; }
 .prod-hero .section-heading { font-size: 58px; line-height: 64px; }
 .prod-hero-text { max-width: 640px; margin: 18px auto 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
 
