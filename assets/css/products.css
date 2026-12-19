@@ -70,7 +70,9 @@
 .prod-modal h4 { margin: 26px 0 10px; font: 500 15px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 .prod-modal ul, .prod-modal ol { padding-left: 20px; line-height: 1.7; color: var(--milk); }
 .prod-modal li { margin-bottom: 6px; }
-.pm-price { margin-top: 26px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.prod-modal .pm-p { line-height: 1.7; color: var(--milk); margin: 0 0 10px; }
+.prod-modal li b { color: var(--gold-light); font-weight: 600; }
+.pm-price { margin-top: 18px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .pm-price b { font: 600 34px/1 var(--font-display); color: var(--gold-light); }
 .pm-price span { color: var(--muted); font-size: 14px; }
 .pm-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
