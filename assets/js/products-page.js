@@ -1,6 +1,6 @@
 /* VELARIYA · страница «Консультации»: строит карточки из assets/js/products.js */
 (function () {
-  var P = window.VELARIYA_PRODUCTS || [], C = window.VELARIYA_CATEGORIES || [];
+  var P = (window.VELARIYA_PRODUCTS || []).filter(function (p) { return !p.hidden; }), C = window.VELARIYA_CATEGORIES || [];
   var grid = document.getElementById('prodGrid'), filters = document.getElementById('prodFilters');
   if (!grid) return;
   var TG = 'https://t.me/viktoriya_knyazeva', WA = 'https://wa.me/77016327755';
