@@ -3,6 +3,8 @@
   var P = (window.VELARIYA_PRODUCTS || []).filter(function (p) { return !p.hidden; }), C = window.VELARIYA_CATEGORIES || [];
   var grid = document.getElementById('prodGrid'), filters = document.getElementById('prodFilters');
   if (!grid) return;
+  // На главной (data-skip-go) не показываем консультацию, которая и так на главной
+  if (grid.hasAttribute('data-skip-go')) P = P.filter(function (p) { return !p.go; });
   var TG = 'https://t.me/viktoriya_knyazeva', WA = 'https://wa.me/77016327755';
   var catName = {}; C.forEach(function (c) { catName[c.id] = c.name; });
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }

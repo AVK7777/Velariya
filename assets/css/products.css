@@ -92,3 +92,9 @@ body.modal-open { overflow: hidden; }
   .prod-modal-box { padding: 30px 22px; }
   .prod-modal h3 { font-size: 28px; }
 }
+
+/* Блок «Другие консультации» на главной */
+.prod-home { padding: 90px 0 40px; }
+.prod-home .section-heading { margin-bottom: 40px; }
+.prod-home-more { margin-top: 34px; }
+@media (max-width: 860px) { .prod-home { padding: 60px 0 20px; } .prod-home .section-heading { font-size: 34px; line-height: 40px; margin-bottom: 28px; } }

@@ -1996,6 +1996,7 @@
     }
   </style>
   <link rel="stylesheet" href="assets/css/velariya-fx-v3.css">
+  <link rel="stylesheet" href="assets/css/products.css">
 </head>
 <body>
   <canvas id="skyCanvas" aria-hidden="true"></canvas>
@@ -2012,7 +2013,8 @@
         <span class="badge-18">18+</span>
       </a>
       <nav class="header-nav" aria-label="Основная навигация">
-        <a href="#konsultaciya">Консультация</a>
+        <a href="#">Главная</a>
+        <a href="konsultacii.html">Консультации</a>
         <a href="#temy">Темы</a>
         <a href="#o-velariya">О VELARIYA</a>
         <a href="#voprosy">Вопросы</a>
@@ -2036,7 +2038,8 @@
           <line x1="18" y1="6" x2="6" y2="18"></line>
         </svg>
       </button>
-      <a href="#konsultaciya" class="mobile-link">Консультация</a>
+      <a href="#" class="mobile-link">Главная</a>
+      <a href="konsultacii.html" class="mobile-link">Консультации</a>
       <a href="#temy" class="mobile-link">Темы</a>
       <a href="#o-velariya" class="mobile-link">О VELARIYA</a>
       <a href="#voprosy" class="mobile-link">Вопросы</a>
@@ -2260,6 +2263,16 @@
           <div class="glass topics-note">
             «Одна консультация — одна тема». Если вас волнуют и отношения, и переезд, и отношения с родителями — это три отдельные консультации по 25 000 ₸. Так каждая ситуация получает полноценное внимание, а не пару карт.
           </div>
+        </div>
+      </section>
+
+      <!-- 4б. ДРУГИЕ КОНСУЛЬТАЦИИ (плашки из assets/js/products.js) -->
+      <section class="prod-section prod-home" id="konsultacii">
+        <div class="container">
+          <p class="eyebrow text-center">Ещё форматы работы</p>
+          <h2 class="section-heading gold-gradient-text text-center">Другие консультации</h2>
+          <div class="prod-grid" id="prodGrid" data-skip-go="1"></div>
+          <div class="text-center prod-home-more"><a href="konsultacii.html" class="btn btn-secondary">Все консультации</a></div>
         </div>
       </section>
 
@@ -3016,7 +3029,8 @@
             <div>
               <h4 class="footer-col-title">Разделы</h4>
               <ul class="footer-links">
-                <li><a href="#konsultaciya">Консультация</a></li>
+                <li><a href="#">Главная</a></li>
+                <li><a href="konsultacii.html">Консультации</a></li>
                 <li><a href="#temy">Темы</a></li>
                 <li><a href="#o-velariya">О VELARIYA</a></li>
                 <li><a href="#voprosy">Вопросы</a></li>
@@ -3150,6 +3164,15 @@
       }
     })();
   </script>
+  <div class="prod-modal" id="prodModal" role="dialog" aria-modal="true" aria-label="О консультации">
+    <div class="prod-modal-bg" data-close></div>
+    <div class="prod-modal-box glass">
+      <button class="prod-modal-close" data-close aria-label="Закрыть">×</button>
+      <div id="prodModalContent"></div>
+    </div>
+  </div>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/products-page.js"></script>
   <script src="assets/js/velariya-fx-v3.js"></script>
   <script src="assets/js/velariya-sky.js"></script>
 </body>
