@@ -38,28 +38,34 @@
   });
   wake();
 
-  /* 2. Дыхание кнопок: по одной, по кругу среди видимых */
+  /* 2. Дыхание кнопок: аура расходится кругами, как у «Открыть пример»; по одной кнопке по кругу */
+  var BTN = '.btn, .channel-card, .mobile-float-cta, .topic-link, .review-shot, .prod-chip';
   var bIdx = 0;
   setInterval(function () {
     if (document.hidden || luring) return;
-    var btns = [].filter.call(document.querySelectorAll('.btn-primary, .btn-secondary'), function (b) {
+    var btns = [].filter.call(document.querySelectorAll(BTN), function (b) {
       return onScreen(b) && !b.matches(':hover');
     });
     if (!btns.length) return;
     bIdx = bIdx % btns.length; pulse(btns[bIdx], 'btn-breathe', 2500); bIdx++;
-  }, 4200);
+  }, 2600);
 
   /* 3. Эффект чтения: только компьютер с мышью.
      Любой абзац под мышью: мышь остановилась на тексте → слова по очереди загораются, по кругу,
      пока мышь не остановится на другом абзаце. */
   if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
-  var BLOCK = 'p, li, blockquote, h4, dd, .topic-question';
-  var SKIP = 'a, button, nav, label, input, textarea, select, .btn, .site-header, header';
+  // абзац = ближайший к тексту под мышью «блочный» элемент (p, div, заголовок, кнопка-вопрос…)
+  var SKIP = '.btn, .channel-card, .mobile-float-cta, .header-nav, input, textarea, select, svg, video, .prod-chip, .review-shot';
+  function isInline(el) { var d = getComputedStyle(el).display; return d === 'inline' || d === 'contents'; }
+  function blockOf(el) {
+    while (el && el !== document.body && el.nodeType === 1 && isInline(el)) el = el.parentElement;
+    return el;
+  }
   var cur = null, rdT = null, restT = null, mx = -1, my = -1;
   function wrap(p) {
     if (p.rdWords) return p.rdWords;
     var words = [], walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], n;
-    while ((n = walker.nextNode())) if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest(SKIP))) nodes.push(n);
+    while ((n = walker.nextNode())) if (n.nodeValue.trim() && !n.parentNode.closest(SKIP) && blockOf(n.parentNode) === p) nodes.push(n);
     nodes.forEach(function (t) {
       var frag = document.createDocumentFragment();
       t.nodeValue.split(/(\s+)/).forEach(function (w) {
@@ -84,11 +90,30 @@
     // ~ скорость чтения: короткое слово ~0,2 с, длинное ~0,4 с
     rdT = setTimeout(function () { run(words, i + 1); }, 140 + 22 * w.textContent.length);
   }
+  // надписи-заставки, которые не ловят мышь (финал первого экрана «Та, что за завесой»)
+  function overlayAt(x, y) {
+    var ps = document.querySelectorAll('.hero-final p');
+    for (var i = 0; i < ps.length; i++) {
+      var r = ps[i].getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && +getComputedStyle(ps[i].parentNode).opacity > .5) return ps[i];
+    }
+    return null;
+  }
   function blockAt(x, y) {
+    var ov = overlayAt(x, y); if (ov) return ov;
     var el = document.elementFromPoint(x, y);
-    var b = el && el.closest && el.closest(BLOCK);
-    if (!b || b.closest(SKIP) || !b.textContent.trim()) return null;
-    return b;
+    if (!el || el.closest(SKIP)) return null;
+    // мышь именно над текстом этого элемента, а не над пустым местом рядом
+    var r = document.caretRangeFromPoint ? document.caretRangeFromPoint(x, y) : null;
+    if (r && r.startContainer.nodeType === 3 && el.contains(r.startContainer)) el = r.startContainer.parentNode;
+    var b = blockOf(el);
+    if (!b || b === document.body || b === document.documentElement) return null;
+    // блок должен сам держать текст (а не только вложенные блоки)
+    for (var c = b.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3 && c.nodeValue.trim()) return b;
+      if (c.nodeType === 1 && isInline(c) && c.textContent.trim() && !c.closest(SKIP)) return b;
+    }
+    return null;
   }
   function rest() {
     if (mx < 0) return;
