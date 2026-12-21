@@ -16,7 +16,7 @@
   }
 
   /* 1. Режим завлечения */
-  var LURE = '.header-nav a, .flip-card-front, .prod-card:not(.is-soon), .result-card, .format-card';
+  var LURE = '.flip-card-front, .prod-card:not(.is-soon), .result-card, .format-card';
   var IDLE_MS = 6000, STEP_MS = 2800, idleT = null, stepT = null, idx = 0, luring = false;
   function lureStep() {
     if (document.hidden) return;
@@ -40,14 +40,17 @@
 
   /* 2. Дыхание кнопок: аура расходится кругами, как у «Открыть пример»; по одной кнопке по кругу */
   var BTN = '.header-nav a, .btn, .channel-card, .mobile-float-cta, .topic-link, .review-shot, .prod-chip';
-  var bIdx = 0;
+  // Кнопки записи (Telegram / WhatsApp / «Написать») дышат через раз, остальные — между ними.
+  // Дыхание идёт и в режиме завлечения.
+  var bIdx = 0, cIdx = 0, tick = 0;
+  function isCta(b) { var h = b.getAttribute('href') || ''; return /t\.me\/viktoriya|wa\.me/.test(h); }
   setInterval(function () {
-    if (document.hidden || luring) return;
-    var btns = [].filter.call(document.querySelectorAll(BTN), function (b) {
-      return onScreen(b) && !b.matches(':hover');
-    });
-    if (!btns.length) return;
-    bIdx = bIdx % btns.length; pulse(btns[bIdx], 'btn-breathe', 2500); bIdx++;
+    if (document.hidden) return;
+    var all = [].filter.call(document.querySelectorAll(BTN), function (b) { return onScreen(b) && !b.matches(':hover'); });
+    var cta = all.filter(isCta), rest = all.filter(function (b) { return !isCta(b); });
+    var useCta = cta.length && (tick++ % 2 === 0 || !rest.length);
+    if (useCta) { cIdx = cIdx % cta.length; pulse(cta[cIdx], 'btn-breathe', 2500); cIdx++; }
+    else if (rest.length) { bIdx = bIdx % rest.length; pulse(rest[bIdx], 'btn-breathe', 2500); bIdx++; }
   }, 2600);
 
   /* 3. Эффект чтения: только компьютер с мышью.
