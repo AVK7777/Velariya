@@ -1,0 +1,23 @@
+/* VELARIYA · «живая» страница: режим завлечения, дыхание кнопок, эффект чтения.
+   Всё мягко и по одному элементу за раз. Логика в assets/js/velariya-alive.js */
+
+/* 1. Режим завлечения: плашка один раз мягко загорается и гаснет */
+.lure-glow { animation: lureGlow 2.6s ease-in-out; }
+@keyframes lureGlow {
+  45% { box-shadow: 0 0 0 1px rgba(243,227,195,.55), 0 0 34px -6px rgba(212,180,131,.6); border-color: rgba(243,227,195,.6); }
+}
+
+/* 2. Дыхание кнопок: одна кнопка за раз, один вдох */
+.btn-breathe { animation: btnBreathe 2.4s ease-in-out; }
+@keyframes btnBreathe {
+  50% { box-shadow: 0 0 0 1px rgba(243,227,195,.35), 0 0 22px 2px rgba(212,180,131,.45); }
+}
+
+/* 3. Эффект чтения (только компьютер, включает JS) */
+.rd-w { transition: color .7s ease, text-shadow .7s ease; }
+.rd-w.rd-on { color: #F7DC7A; text-shadow: 0 0 12px rgba(247,220,122,.45); transition-duration: .15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lure-glow, .btn-breathe { animation: none !important; }
+  .rd-w { transition: none; }
+}
