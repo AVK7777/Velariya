@@ -39,7 +39,7 @@
   wake();
 
   /* 2. Дыхание кнопок: аура расходится кругами, как у «Открыть пример»; по одной кнопке по кругу */
-  var BTN = '.btn, .channel-card, .mobile-float-cta, .topic-link, .review-shot, .prod-chip';
+  var BTN = '.header-nav a, .btn, .channel-card, .mobile-float-cta, .topic-link, .review-shot, .prod-chip';
   var bIdx = 0;
   setInterval(function () {
     if (document.hidden || luring) return;
