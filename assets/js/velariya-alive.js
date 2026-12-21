@@ -58,7 +58,7 @@
      пока мышь не остановится на другом абзаце. */
   if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
   // абзац = ближайший к тексту под мышью «блочный» элемент (p, div, заголовок, кнопка-вопрос…)
-  var SKIP = '.btn, .channel-card, .mobile-float-cta, .header-nav, input, textarea, select, svg, video, .prod-chip, .review-shot';
+  var SKIP = 'a, button:not(.faq-btn), .btn, .channel-card, .mobile-float-cta, .header-nav, input, textarea, select, svg, video, .prod-chip, .review-shot';
   function isInline(el) { var d = getComputedStyle(el).display; return d === 'inline' || d === 'contents'; }
   function blockOf(el) {
     while (el && el !== document.body && el.nodeType === 1 && isInline(el)) el = el.parentElement;
@@ -74,7 +74,7 @@
       t.nodeValue.split(/(\s+)/).forEach(function (w) {
         if (!w) return;
         if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
-        var s = document.createElement('span'); s.className = 'rd-w'; s.textContent = w;
+        var s = document.createElement('vl-w'); s.className = 'rd-w'; s.textContent = w;
         frag.appendChild(s); words.push(s);
       });
       t.parentNode.replaceChild(frag, t);
