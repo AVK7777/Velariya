@@ -2700,10 +2700,6 @@
               <p class="eyebrow">Отзывы</p>
               <h2 class="section-heading gold-gradient-text">Что говорят после консультации</h2>
             </div>
-            <div class="reviews-nav">
-              <button class="nav-circle" id="revPrev" aria-label="Предыдущий отзыв">←</button>
-              <button class="nav-circle" id="revNext" aria-label="Следующий отзыв">→</button>
-            </div>
           </div>
 
           <div class="reviews-track-wrap">
@@ -2830,7 +2826,11 @@
             </div>
           </div>
 
-          <div class="reviews-dots" id="reviewsDots"></div>
+          <div class="reviews-ctrl">
+            <button class="nav-circle rev-arrow" id="revPrev" type="button" aria-label="Предыдущий отзыв"></button>
+            <div class="reviews-dots" id="reviewsDots"></div>
+            <button class="nav-circle rev-arrow rev-next" id="revNext" type="button" aria-label="Следующий отзыв"></button>
+          </div>
           <p class="reviews-small">Цитаты из реальной переписки с клиентами. Под каждой можно открыть скриншот. Фото, фамилии и телефоны клиентов скрыты.</p>
         </div>
       </section>

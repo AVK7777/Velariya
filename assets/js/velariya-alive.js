@@ -16,7 +16,7 @@
   }
 
   /* 1. Режим завлечения */
-  var LURE = '.flip-card-front, .prod-card:not(.is-soon), .result-card, .format-card';
+  var LURE = '.header-nav a, .flip-card-front, .prod-card:not(.is-soon), .result-card, .format-card';
   var IDLE_MS = 6000, STEP_MS = 2800, idleT = null, stepT = null, idx = 0, luring = false;
   function lureStep() {
     if (document.hidden) return;
@@ -49,62 +49,59 @@
     bIdx = bIdx % btns.length; pulse(btns[bIdx], 'btn-breathe', 2500); bIdx++;
   }, 4200);
 
-  /* 3. Эффект чтения: только компьютер с мышью */
+  /* 3. Эффект чтения: только компьютер с мышью.
+     Любой абзац под мышью: мышь остановилась на тексте → слова по очереди загораются, по кругу,
+     пока мышь не остановится на другом абзаце. */
   if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
-  var READ = [
-    // карта темы: лицом — описание, перевёрнута (по нажатию) — вопрос
-    ['.flip-card', function (c) { return c.querySelector(c.classList.contains('flipped') ? '.topic-question' : '.topic-desc'); }],
-    ['.prod-card', '.prod-tagline'],
-    ['.result-card', '.result-text']
-  ];
-  function start(card, p, delay) {
-    var words = wrap(p); if (!words.length) return;
-    stop(card);
-    card.rdT = setTimeout(function () { run(card, words, 0); }, delay);
-  }
+  var BLOCK = 'p, li, blockquote, h4, dd, .topic-question';
+  var SKIP = 'a, button, nav, label, input, textarea, select, .btn, .site-header, header';
+  var cur = null, rdT = null, restT = null, mx = -1, my = -1;
   function wrap(p) {
-    if (p.rdDone) return p.rdWords;
-    p.rdDone = true; p.rdWords = [];
-    for (var i = 0; i < p.childNodes.length; i++) if (p.childNodes[i].nodeType !== 3) return p.rdWords; // только чистый текст
-    var parts = p.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
-    parts.forEach(function (t) {
-      if (!t) return;
-      if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
-      var s = document.createElement('span'); s.className = 'rd-w'; s.textContent = t;
-      frag.appendChild(s); p.rdWords.push(s);
+    if (p.rdWords) return p.rdWords;
+    var words = [], walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) if (n.nodeValue.trim() && !(n.parentNode.closest && n.parentNode.closest(SKIP))) nodes.push(n);
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        var s = document.createElement('span'); s.className = 'rd-w'; s.textContent = w;
+        frag.appendChild(s); words.push(s);
+      });
+      t.parentNode.replaceChild(frag, t);
     });
-    p.textContent = ''; p.appendChild(frag);
-    return p.rdWords;
+    p.rdWords = words; return words;
   }
-  function stop(card) {
-    clearTimeout(card.rdT);
-    if (card.rdCur) card.rdCur.classList.remove('rd-on');
-    card.rdCur = null;
+  function stop() {
+    clearTimeout(rdT);
+    if (cur) [].forEach.call(cur.querySelectorAll('.rd-on'), function (w) { w.classList.remove('rd-on'); });
+    cur = null;
   }
-  function run(card, words, i) {
-    if (card.rdCur) card.rdCur.classList.remove('rd-on');
-    if (i >= words.length) { card.rdCur = null; return; }
-    var w = words[i]; w.classList.add('rd-on'); card.rdCur = w;
+  function run(words, i) {
+    if (i > 0) words[i - 1].classList.remove('rd-on');
+    if (i >= words.length) { rdT = setTimeout(function () { run(words, 0); }, 1200); return; } // по кругу
+    var w = words[i]; w.classList.add('rd-on');
     // ~ скорость чтения: короткое слово ~0,2 с, длинное ~0,4 с
-    card.rdT = setTimeout(function () { run(card, words, i + 1); }, 140 + 22 * w.textContent.length);
+    rdT = setTimeout(function () { run(words, i + 1); }, 140 + 22 * w.textContent.length);
   }
-  READ.forEach(function (r) {
-    document.addEventListener('mouseover', function (e) {
-      var card = e.target.closest && e.target.closest(r[0]);
-      if (!card || card.rdActive || (e.relatedTarget && card.contains(e.relatedTarget))) return;
-      var p = typeof r[1] === 'function' ? r[1](card) : card.querySelector(r[1]); if (!p) return;
-      card.rdActive = true; start(card, p, 150);
-    });
-    document.addEventListener('mouseout', function (e) {
-      var card = e.target.closest && e.target.closest(r[0]);
-      if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
-      card.rdActive = false; stop(card);
-    });
-  });
-  // карту темы перевернули нажатием — читаем вопрос на обороте (после поворота)
-  document.addEventListener('click', function (e) {
-    var card = e.target.closest && e.target.closest('.flip-card');
-    if (!card || !card.rdActive) return;
-    setTimeout(function () { if (card.rdActive) start(card, READ[0][1](card), 0); }, 550);
-  });
+  function blockAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    var b = el && el.closest && el.closest(BLOCK);
+    if (!b || b.closest(SKIP) || !b.textContent.trim()) return null;
+    return b;
+  }
+  function rest() {
+    if (mx < 0) return;
+    var b = blockAt(mx, my);
+    if (b === cur) return;
+    stop();
+    if (!b) return;
+    var words = wrap(b); if (!words.length) return;
+    cur = b; run(words, 0);
+  }
+  function moved() { clearTimeout(restT); restT = setTimeout(rest, 280); }
+  document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; moved(); }, { passive: true });
+  addEventListener('scroll', moved, { passive: true });
+  document.addEventListener('mouseleave', function () { mx = -1; stop(); });
+  document.addEventListener('click', function () { setTimeout(rest, 650); }); // карта перевернулась / открылось окно
 })();

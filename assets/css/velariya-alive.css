@@ -21,3 +21,21 @@
   .lure-glow, .btn-breathe { animation: none !important; }
   .rd-w { transition: none; }
 }
+
+/* Меню сверху в режиме завлечения: пункт мягко становится золотым */
+.header-nav a.lure-glow { animation: navGlow 2.6s ease-in-out; }
+@keyframes navGlow { 45% { color: #F3E3C3; text-shadow: 0 0 14px rgba(243,227,195,.7); } }
+
+/* Отзывы: стрелки по краям точек, дышат как плюсики в «Вопросах» */
+.reviews-ctrl { margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+.reviews-ctrl .reviews-dots { margin-top: 0; }
+.rev-arrow { position: relative; flex: 0 0 auto; width: 40px; height: 40px; padding: 0; color: var(--gold-light);
+  border: 1px solid rgba(212,180,131,.55); background: rgba(212,180,131,.06);
+  transition: background .25s ease, color .25s ease, transform .25s ease; animation: faqPulse 3.2s ease-out infinite; }
+.rev-arrow.rev-next { animation-delay: 1.6s; }
+.rev-arrow::before { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px;
+  border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translate(-30%, -50%) rotate(45deg); }
+.rev-arrow.rev-next::before { transform: translate(-70%, -50%) rotate(-135deg); }
+.rev-arrow:hover { background: linear-gradient(135deg, #F3E3C3, #D4B483); color: #1e1512; transform: scale(1.06); }
+@media (max-width: 640px) { .reviews-ctrl { gap: 12px; } .rev-arrow { width: 34px; height: 34px; } }
+@media (prefers-reduced-motion: reduce) { .rev-arrow { animation: none; } }
