@@ -126,6 +126,7 @@ window.VELARIYA_PRODUCTS = [
   },
   {
     id: 'manara',
+    promo: true,
     cat: 'manara',
     status: 'active',
     title: 'Кем я становлюсь рядом с ним?',
