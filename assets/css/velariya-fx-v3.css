@@ -625,13 +625,6 @@ html { overflow-x: hidden; }
 .faq-item.open .faq-answer, .faq-item.active .faq-answer { max-height: 1200px; }
 
 /* ===================== Правки 24.12 по повторному аудиту ===================== */
-/* Виктория на первом экране */
-.hero-person { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
-.hero-person img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(212,180,131,.75); box-shadow: 0 10px 30px -10px rgba(0,0,0,.7); flex-shrink: 0; }
-.hero-person p { margin: 0; display: flex; flex-direction: column; gap: 4px; }
-.hero-person b { font: 500 21px/1.2 var(--font-display); color: var(--gold-light); letter-spacing: .02em; }
-.hero-person span { font-size: 14px; color: var(--milk); opacity: .85; }
-.hero-person + .hero-lead { margin-top: 18px; }
 
 /* Полоса записи внизу экрана (телефон) */
 @media (max-width: 720px) {
@@ -643,8 +636,6 @@ html { overflow-x: hidden; }
   .site-footer { padding-bottom: 40px; }
   body.modal-open .mobile-float-cta { visibility: hidden; }
 
-  .hero-person { margin-top: 14px; gap: 14px; } .hero-person img { width: 68px; height: 68px; }
-  .hero-person b { font-size: 20px; }
   .hero-stage .hero-actions { gap: 10px; flex-wrap: nowrap; margin-top: 18px; } .hero-stage .hero-actions .btn { padding-left: 20px; padding-right: 20px; }
   .hero-stage .hero-price-row { margin-top: 18px; }
 
@@ -703,7 +694,6 @@ html { overflow-x: hidden; }
 @media (min-width: 961px) and (max-height: 800px) {
   .hero-stage .hero-wordmark { font-size: clamp(56px, 7vw, 92px); line-height: 1; }
   .hero-stage .hero-tagline { font-size: 24px; line-height: 28px; }
-  .hero-person { margin-top: 12px; } .hero-person img { width: 60px; height: 60px; }
   .hero-stage .hero-lead { margin-top: 12px; font-size: 17px; line-height: 25px; }
   .hero-stage .hero-text { margin-top: 8px; font-size: 14px; line-height: 21px; }
   .hero-stage .hero-price-row { margin-top: 12px; } .hero-stage .hero-actions { margin-top: 12px; }
@@ -719,3 +709,44 @@ html { overflow-x: hidden; }
   .how-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .how-video { width: min(240px, 70vw); margin: 0 auto; }
 }
+
+/* === 24.12: Виктория крупно на первом экране, без подписи. Стоит перед галактикой и растворяется в фоне === */
+.hero-photo { position: absolute; z-index: 3; left: 50%; bottom: 0; height: 85%; transform: translateX(-50%); pointer-events: none; }
+.hero-photo img { display: block; height: 100%; width: auto; max-width: none; }
+.hero-photo img, .hero-photo-m img { -webkit-mask-image: linear-gradient(#000 52%, rgba(0,0,0,.55) 76%, transparent 98%); mask-image: linear-gradient(#000 52%, rgba(0,0,0,.55) 76%, transparent 98%); }
+.hero-photo-m { display: none; }
+@media (min-width: 721px) {
+  .hero-stage .hero-arch .tarot-1 { left: -58px; }
+  .hero-stage .hero-arch .tarot-2 { right: -92px; }
+  .hero-stage .hero-arch .tarot-3 { right: -78px; z-index: 4; }
+}
+@media (min-width: 961px) and (max-width: 1200px) {
+  .hero-stage .hero-arch .tarot-1 { left: -50px; } .hero-stage .hero-arch .tarot-2, .hero-stage .hero-arch .tarot-3 { right: -50px; }
+}
+@media (max-width: 720px) {
+  .hero-photo { display: none; }
+  .hero-photo-m { display: block; position: absolute; z-index: 0; top: 0; left: 50%; width: min(92vw, 400px); transform: translateX(-44%); pointer-events: none; }
+  .hero-photo-m img { display: block; width: 100%; height: auto; }
+  .hero-stage .hero-pin > .container { position: relative; z-index: 1; }
+  .hero-stage .hero-copy { display: flex; flex-direction: column; padding-top: min(54vw, 236px); }
+  .hero-stage .hero-copy > * { order: 3; }
+  .hero-stage .hero-copy > .hero-wordmark-wrap, .hero-stage .hero-copy > .hero-tagline { order: 1; }
+  .hero-stage .hero-copy > .eyebrow { order: 2; font-size: 17px; white-space: nowrap; margin-top: 8px; }
+  .hero-stage .hero-copy .hero-wordmark-wrap { margin-top: 2px; }
+  .hero-stage .hero-lead { margin-top: 12px; }
+  .hero-stage .hero-price-row { margin-top: 12px; } .hero-stage .hero-actions { margin-top: 14px; }
+  .hero-stage .hero-copy > .hero-text { order: 5; margin-top: 22px; }
+  .hero-stage .hero-torch { right: auto; left: 14px; top: 90px; }
+}
+/* Планшет: меню не вмещалось в шапку, кнопка «Написать» уезжала за край */
+@media (min-width: 721px) and (max-width: 960px) { .header-nav { display: none; } .burger-btn { display: inline-flex; } .header-cta { margin-left: auto; margin-right: 14px; } }
+/* Пять тем: 3 + 2 по центру */
+@media (min-width: 961px) {
+  .topics-grid { grid-template-columns: repeat(6, 1fr); }
+  .topics-grid > .flip-card { grid-column: span 2; }
+  .topics-grid > .flip-card:nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (min-width: 721px) and (max-width: 960px) { .topics-grid > .flip-card:last-child { grid-column: 1 / -1; } }
+@media (min-width: 961px) and (min-height: 801px) { .hero-stage .hero-wordmark { font-size: min(8vw, 112px); } }
+/* Ссылка с карточки темы на её страницу */
+.flip-card-back .topic-more { position: relative; z-index: 6; margin-top: 14px; padding: 6px 0; font-size: 15px; color: var(--gold-light); text-decoration: underline; text-underline-offset: 4px; }

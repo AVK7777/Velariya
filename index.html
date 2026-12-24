@@ -2101,6 +2101,10 @@
       <!-- 2. HERO -->
       <section class="hero hero-stage" id="heroStage">
         <div class="hero-pin fx-grain">
+        <picture class="hero-photo-m">
+          <source media="(min-width: 721px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+          <img src="assets/img/viktoria-hero-m.webp" width="640" height="585" alt="Таролог и нумеролог VELARIYA" fetchpriority="high">
+        </picture>
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
@@ -2109,10 +2113,6 @@
                 <div class="hero-wordmark gold-gradient-text hero-title" role="img" aria-label="VELARIYA">VELARIYA</div>
               </div>
               <p class="hero-tagline">Та, что за завесой</p>
-              <div class="hero-person">
-                <img src="assets/img/viktoria-face.webp" width="96" height="96" alt="Виктория Князева, таролог и нумеролог" fetchpriority="high">
-                <p><b>Виктория Князева</b><span>Таро 5 лет · Нумерология 7 лет</span></p>
-              </div>
               <h1 class="hero-lead"><span class="sr-only">Таролог и нумеролог Виктория Князева. </span>Глубокая консультация по вашей ситуации с помощью Таро и нумерологии</h1>
               <p class="hero-text">Не быстрые ответы «да» или «нет», а разбор того, что происходит именно с вами: в отношениях, в выборе, в том, что повторяется снова и снова. Решение остаётся за вами — я помогаю увидеть ситуацию целиком.</p>
               <div class="hero-price-row">
@@ -2152,6 +2152,10 @@
                   </svg>
                 </div>
 
+                <picture class="hero-photo">
+                  <source media="(max-width: 720px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                  <img src="assets/img/viktoria-hero.webp" width="900" height="823" alt="Таролог и нумеролог VELARIYA" fetchpriority="high">
+                </picture>
                 <div class="tarot-card-back tarot-1 tarot-back" aria-hidden="true">
                   <div class="tb-inner"><div class="tb-face tb-back"><div class="tarot-card-inner"><div class="tarot-card-circle"><div class="tarot-card-dot"></div></div></div></div><div class="tb-face tb-front"><img alt="" decoding="async"></div></div>
                 </div>
@@ -2222,6 +2226,7 @@
                 <div class="flip-card-back">
                   <p class="topic-question">«Почему мы отдаляемся друг от друга и что в этом зависит от меня?»</p>
                   <a href="#kontakty" class="topic-link">Разобрать мою ситуацию</a>
+                  <a href="otnosheniya.html" class="topic-more">Подробнее о теме</a>
                 </div>
               </div>
             </div>
@@ -2240,6 +2245,7 @@
                 <div class="flip-card-back">
                   <p class="topic-question">«Что мне на самом деле интересно и что мешает начать?»</p>
                   <a href="#kontakty" class="topic-link">Разобрать мою ситуацию</a>
+                  <a href="samorealizaciya.html" class="topic-more">Подробнее о теме</a>
                 </div>
               </div>
             </div>
@@ -2257,23 +2263,7 @@
                 <div class="flip-card-back">
                   <p class="topic-question">«Стоит ли переезжать сейчас и чего я боюсь в этом решении?»</p>
                   <a href="#kontakty" class="topic-link">Разобрать мою ситуацию</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="flip-card reveal-item" tabindex="0">
-              <div class="flip-card-inner">
-                <div class="flip-card-front glass has-topic-video">
-                  <video class="topic-video" data-autoplay data-src="assets/video/topics/scenarii.mp4" data-poster="assets/video/topics/scenarii.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="topic-video-tint" aria-hidden="true"></span>
-                  <div>
-                    <h3 class="topic-title">Повторяющиеся сценарии</h3>
-                    <p class="topic-desc">Одни и те же ситуации, люди и ошибки, которые возвращаются снова и снова.</p>
-                  </div>
-                  <span class="topic-hint">Откройте карту ↻</span>
-                </div>
-                <div class="flip-card-back">
-                  <p class="topic-question">«Почему я снова и снова оказываюсь в похожей ситуации?»</p>
-                  <a href="#kontakty" class="topic-link">Разобрать мою ситуацию</a>
+                  <a href="vybor-i-peremeny.html" class="topic-more">Подробнее о теме</a>
                 </div>
               </div>
             </div>
@@ -2291,6 +2281,7 @@
                 <div class="flip-card-back">
                   <p class="topic-question">«Как выстроить границы с родителями и не разрушить отношения?»</p>
                   <a href="#kontakty" class="topic-link">Разобрать мою ситуацию</a>
+                  <a href="semya.html" class="topic-more">Подробнее о теме</a>
                 </div>
               </div>
             </div>
@@ -2308,6 +2299,7 @@
                 <div class="flip-card-back">
                   <p class="topic-question">«Почему деньги приходят и сразу уходят?»</p>
                   <a href="#kontakty" class="topic-link">Разобрать мою ситуацию</a>
+                  <a href="dengi.html" class="topic-more">Подробнее о теме</a>
                 </div>
               </div>
             </div>
@@ -3073,7 +3065,6 @@
                 <option value="Отношения">Отношения</option>
                 <option value="Самореализация">Самореализация</option>
                 <option value="Выбор и перемены">Выбор и перемены</option>
-                <option value="Повторяющиеся сценарии">Повторяющиеся сценарии</option>
                 <option value="Семья">Семья</option>
                 <option value="Деньги">Деньги</option>
                 <option value="Карта моего 2027 года">Карта моего 2027 года</option>
@@ -3276,11 +3267,11 @@
       <div id="prodModalContent"></div>
     </div>
   </div>
-  <script src="assets/js/products.js"></script>
-  <script src="assets/js/products-page.js"></script>
-  <script src="assets/js/velariya-fx-v3.js"></script>
-  <script src="assets/js/velariya-sky.js"></script>
-  <script src="assets/js/velariya-alive.js"></script>
-  <script src="assets/js/velariya-promo.js"></script>
+  <script defer src="assets/js/products.js"></script>
+  <script defer src="assets/js/products-page.js"></script>
+  <script defer src="assets/js/velariya-fx-v3.js"></script>
+  <script defer src="assets/js/velariya-sky.js"></script>
+  <script defer src="assets/js/velariya-alive.js"></script>
+  <script defer src="assets/js/velariya-promo.js"></script>
 </body>
 </html>

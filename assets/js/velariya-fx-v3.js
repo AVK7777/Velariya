@@ -60,7 +60,7 @@
     };
 
     var heroPh = stage.querySelector('.hero-phoenix'), heroCap = stage.querySelector('.hero-arch-caption');
-    var heroFades = stage.querySelectorAll('.hero-arch .tarot-back, .hero-arch-glow');
+    var heroFades = stage.querySelectorAll('.hero-arch .tarot-back, .hero-arch-glow, .hero-photo');
     var archFrame = stage.querySelector('.hero-arch');
     var visible = true, running = false; var lastKey = '';
     var frame = function () {

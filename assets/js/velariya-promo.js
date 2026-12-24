@@ -1,11 +1,11 @@
 /* VELARIYA · выезжающая плашка «горячее предложение» на главной (24.12.2026)
    Что показывать: поле promo в assets/js/products.js. Сезонные (с датами) идут первыми и сами пропадают после срока.
-   Появляется через 4 с, если человек стоит на первом экране. Раз в 9 с меняется предложение.
-   Убирается крестиком, клавишей Esc или прокруткой вниз. Один раз за визит (проверить ещё раз: адрес сайта + ?promo=1). */
+   Первый раз выезжает через 4 с на первом экране, предложение меняется раз в 9 с.
+   Убирается крестиком, клавишей Esc или прокруткой вниз. Потом выезжает снова, когда человек стоит на первом экране
+   и ничего не трогает: 6 с после возврата прокруткой, 20 с после крестика. */
 (function () {
-  var WAIT = 4000, NEXT = 9000, KEY = 'velariya-promo', test = /[?&]promo=1/.test(location.search);
+  var FIRST = 4000, BACK = 6000, AFTER_CLOSE = 20000, NEXT = 9000;
   var TG = 'https://t.me/viktoriya_knyazeva';
-  try { if (sessionStorage.getItem(KEY) && !test) return; } catch (e) {}
   if (location.hash.length > 1) return;                     // пришли по ссылке на конкретный раздел
   var now = new Date();
   function live(p) {
@@ -17,7 +17,7 @@
   if (!items.length) return;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
-  var box = null, cur = 0, waitT = null, nextT = null, held = false, done = false;
+  var box = null, cur = 0, waitT = null, nextT = null, held = false, wait = FIRST;
 
   function slide(p, i) {
     return '<div class="promo-slide' + (i ? '' : ' is-on') + '" data-i="' + i + '"' + (i ? ' inert' : '') + '>' +
@@ -40,36 +40,39 @@
     [].forEach.call(box.querySelectorAll('.promo-dot'), function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
     plan();
   }
-  function plan() { clearTimeout(nextT); if (items.length > 1 && !calm && !held && !done) nextT = setTimeout(function () { show((cur + 1) % items.length); }, NEXT); }
-  function close() {
-    if (done) return; done = true; clearTimeout(waitT); clearTimeout(nextT);
-    removeEventListener('scroll', onScroll); document.removeEventListener('keydown', onKey);
-    if (box) { box.classList.remove('is-open'); var b = box; setTimeout(function () { b.remove(); }, 500); }
+  function plan() { clearTimeout(nextT); if (items.length > 1 && !calm && !held && box) nextT = setTimeout(function () { show((cur + 1) % items.length); }, NEXT); }
+  function close(pause) {
+    if (!box) return;
+    clearTimeout(nextT); held = false;
+    var b = box; box = null; cur = (cur + 1) % items.length;       // в следующий раз начнём с другого предложения
+    b.classList.remove('is-open'); b.inert = true; setTimeout(function () { b.remove(); }, 800);
+    wait = pause || BACK; arm();
   }
-  function onKey(e) { if (e.key === 'Escape' && box) close(); }
-  function onScroll() { if (box) { if (scrollY > 120) close(); } else arm(); }
+  function onKey(e) { if (e.key === 'Escape' && box) close(AFTER_CLOSE); else touch(); }
+  function onScroll() { if (box) { if (scrollY > 120) close(BACK); } else arm(); }
+  function touch() { if (!box && wait !== FIRST) arm(); }           // повторный показ только когда человек ничего не трогает
   function busy() { return document.hidden || scrollY > 80 || document.querySelector('.prod-modal.open, .mobile-menu.open'); }
-  function arm() { clearTimeout(waitT); waitT = setTimeout(function () { if (busy()) arm(); else open(); }, WAIT); }
+  function arm() { clearTimeout(waitT); if (scrollY > 80) return; waitT = setTimeout(function () { if (busy()) arm(); else open(); }, wait); }
   function open() {
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     box = document.createElement('aside'); box.className = 'promo'; box.setAttribute('aria-label', 'Консультации, на которые можно записаться');
     box.innerHTML = '<button class="promo-close" type="button" aria-label="Закрыть">×</button>' + items.map(slide).join('') +
       (items.length > 1 ? '<div class="promo-dots">' + items.map(function (p, i) { return '<button class="promo-dot" type="button" aria-label="' + esc(p.title) + '" data-i="' + i + '"></button>'; }).join('') + '</div>' : '');
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {
-      if (e.target.closest('.promo-close')) return close();
+      if (e.target.closest('.promo-close')) return close(AFTER_CLOSE);
       var d = e.target.closest('.promo-dot'); if (d) return show(+d.getAttribute('data-i'));
       var m = e.target.closest('[data-more]'); if (!m) return;
-      var id = m.getAttribute('data-more'), p = items[cur]; close();
+      var id = m.getAttribute('data-more'), p = items[cur]; close(AFTER_CLOSE);
       if (p.go) { var c = document.getElementById('cena'); if (c) c.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }
       else if (window.VELARIYA_openProduct) window.VELARIYA_openProduct(id);
     });
     // пока мышь или палец на плашке, предложения не сменяются
     ['mouseenter', 'focusin', 'touchstart'].forEach(function (n) { box.addEventListener(n, function () { held = true; clearTimeout(nextT); }, { passive: true }); });
     ['mouseleave', 'focusout'].forEach(function (n) { box.addEventListener(n, function () { held = false; plan(); }); });
-    void box.offsetWidth; box.classList.add('is-open'); show(0);
+    void box.offsetWidth; box.classList.add('is-open'); show(cur);
   }
   addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('keydown', onKey);
+  ['mousemove', 'touchstart', 'click'].forEach(function (n) { addEventListener(n, touch, { passive: true }); });
   if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
 })();

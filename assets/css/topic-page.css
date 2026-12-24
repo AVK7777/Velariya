@@ -38,12 +38,6 @@
 .tp-quote p { font: italic 400 25px/1.45 var(--font-display); color: var(--gold-light); }
 .tp-quote cite { display: block; margin-top: 14px; font-style: normal; font-size: 14px; color: var(--muted); }
 .tp-faq { display: grid; gap: 14px; margin-top: 32px; }
-.tp-faq details { border-radius: 14px; padding: 0 22px; }
-.tp-faq summary { cursor: pointer; padding: 18px 34px 18px 0; position: relative; list-style: none; color: var(--milk); font-size: 17px; line-height: 1.4; }
-.tp-faq summary::-webkit-details-marker { display: none; }
-.tp-faq summary::after { content: '+'; position: absolute; right: 0; top: 14px; font-size: 24px; line-height: 1; color: var(--gold); }
-.tp-faq details[open] summary::after { content: '–'; }
-.tp-faq p { padding: 0 0 20px; color: var(--milk); font-size: 16px; line-height: 1.6; }
 .tp-final .tp-actions { justify-content: center; }
 .tp-others-title { margin-top: 64px; }
 .tp-others { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
