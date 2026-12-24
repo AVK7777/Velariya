@@ -711,28 +711,35 @@ html { overflow-x: hidden; }
 }
 
 /* === 24.12: Виктория на первом экране слева, фоном под текстом. Галактика и карты справа свободны === */
-.hero-photo { position: absolute; z-index: 0; left: max(-56px, calc(50vw - 800px)); bottom: 0; height: min(70vh, 660px); aspect-ratio: 652 / 732; pointer-events: none; }
-.hero-photo img { display: block; width: 100%; height: 100%; }
-.hero-photo img, .hero-photo-m img { filter: brightness(.94);
-  -webkit-mask-image: linear-gradient(#000 50%, rgba(0,0,0,.45) 74%, transparent 97%), linear-gradient(90deg, transparent, #000 14%, #000 66%, transparent 97%); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(#000 50%, rgba(0,0,0,.45) 74%, transparent 97%), linear-gradient(90deg, transparent, #000 14%, #000 66%, transparent 97%); mask-composite: intersect; }
+.hero-stage { --ph: min(83vh, 740px); --px: max(-86px, calc(50vw - 790px)); }
+.hero-photo { position: absolute; z-index: 0; left: var(--px); bottom: 0; height: var(--ph); aspect-ratio: 652 / 732; pointer-events: none; }
+.hero-photo img { position: relative; display: block; width: 100%; height: 100%; }
+/* свечение и тонкие «орбиты» за головой: рифма с кольцами галактики */
+.hero-photo::before { content: ""; position: absolute; left: 50%; top: 31%; width: 86%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(226,170,140,.34), rgba(190,125,108,.16) 45%, transparent 70%); }
+.hero-photo::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 31%; width: 74%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  border: 1px solid rgba(212,180,131,.5); box-shadow: 0 0 0 9px rgba(212,180,131,.0), 0 0 0 10px rgba(212,180,131,.22);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 78%); mask-image: linear-gradient(#000 45%, transparent 78%); }
+.hero-photo img, .hero-photo-m img { filter: brightness(.9) contrast(1.04) saturate(.94);
+  -webkit-mask-image: linear-gradient(#000 48%, rgba(0,0,0,.5) 74%, transparent 98%), linear-gradient(90deg, transparent, #000 20%, #000 72%, transparent 97%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(#000 48%, rgba(0,0,0,.5) 74%, transparent 98%), linear-gradient(90deg, transparent, #000 20%, #000 72%, transparent 97%); mask-composite: intersect; }
 .hero-photo-m { display: none; }
 .hero-stage .hero-pin > .container { position: relative; z-index: 1; }
-@media (min-width: 1201px) {
-  .hero-stage .hero-pin > .container { max-width: 1300px; }
-  .hero-stage .hero-grid { grid-template-columns: 490px 1fr; gap: 70px; padding-left: clamp(230px, 21vw, 300px); }
-  .hero-stage .hero-arch { max-width: 380px; }
-  .hero-stage .hero-arch .tarot-1 { left: -36px; } .hero-stage .hero-arch .tarot-2, .hero-stage .hero-arch .tarot-3 { right: -44px; }
+@media (min-width: 961px) {
+  .hero-stage .hero-pin > .container { max-width: 1340px; }
+  .hero-stage .hero-grid { grid-template-columns: 460px 1fr; gap: 64px; padding-left: clamp(330px, 27.5vw, 400px); }
+  .hero-stage .hero-arch { max-width: 350px; }
+  .hero-stage .hero-arch .tarot-1 { left: -36px; } .hero-stage .hero-arch .tarot-2, .hero-stage .hero-arch .tarot-3 { right: -30px; }
+  .hero-stage .hero-candle { width: 74px; }
+  .hero-stage .hero-torch { left: calc(50vw + 150px); right: auto; }
 }
-@media (min-width: 1201px) and (max-width: 1320px) {
-  .hero-stage .hero-grid { grid-template-columns: 470px 1fr; gap: 56px; padding-left: 226px; }
-  .hero-photo { left: -92px; height: min(66vh, 480px); }
-  .hero-stage .hero-arch .tarot-1 { left: -30px; } .hero-stage .hero-arch .tarot-2, .hero-stage .hero-arch .tarot-3 { right: -14px; }
+@media (min-width: 961px) and (max-width: 1320px) {
+  .hero-stage { --ph: min(76vh, 46vw); --px: -9vw; }
+  .hero-stage .hero-grid { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 44px; padding-left: 25vw; }
+  .hero-stage .hero-arch .tarot-2, .hero-stage .hero-arch .tarot-3 { right: -14px; }
 }
-@media (min-width: 961px) { .hero-stage .hero-candle { width: 74px; left: 12px; } }
-@media (min-width: 961px) and (max-width: 1200px) { .hero-photo { display: none; } }
 @media (min-width: 721px) and (max-width: 960px) {
-  .hero-photo { left: auto; right: -40px; bottom: auto; top: 70px; height: 440px; }
+  .hero-photo { left: auto; right: -40px; bottom: auto; top: 70px; height: 460px; }
   .hero-stage .hero-torch { display: none; }
 }
 @media (max-width: 720px) {
@@ -761,3 +768,37 @@ html { overflow-x: hidden; }
 @media (min-width: 961px) and (min-height: 801px) { .hero-stage .hero-wordmark { font-size: min(8vw, 112px); } }
 /* Ссылка с карточки темы на её страницу */
 .flip-card-back .topic-more { position: relative; z-index: 6; margin-top: 14px; padding: 6px 0; font-size: 15px; color: var(--gold-light); text-decoration: underline; text-underline-offset: 4px; }
+/* Широкий экран: имя не задевает левую карту */
+@media (min-width: 1600px) {
+  .hero-stage { --px: calc(50vw - 885px); }
+  .hero-stage .hero-pin > .container { max-width: 1480px; }
+  .hero-stage .hero-grid { grid-template-columns: 540px 1fr; gap: 70px; }
+}
+.hero-stage .hero-arch-caption { white-space: nowrap; }
+/* Телефон: та же «орбита» за головой */
+.hero-photo-m::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 31%; width: 74%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  border: 1px solid rgba(212,180,131,.5); background: radial-gradient(circle, rgba(226,170,140,.26), transparent 70%); box-shadow: 0 0 0 7px transparent, 0 0 0 8px rgba(212,180,131,.2);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 78%); mask-image: linear-gradient(#000 45%, transparent 78%); }
+
+/* === 24.12: единый ритм — отступы, скругления, заголовки карточек, кнопки, мелкий текст === */
+html { --sec: 120px; --sec-sub: 88px; --r-card: 20px; }
+@media (max-width: 720px) { html { --sec: 88px; --sec-sub: 64px; } }
+html :is(#temy, #konsultacii, #konsultaciya, .how-section, #rezultat, #cena, #o-velariya, #obuchenie, #otzyvy, #voprosy, #kontakty) { padding-top: var(--sec); }
+html .format-section { padding-top: var(--sec-sub); }
+html .case-section { padding-top: 56px; }
+html #konsultacii { padding-bottom: 0; }
+html :is(.ribbon-card, .topics-note, .format-card, .prod-card, .review-card, .faq-item, .faq-btn, .channel-card, .tp-box, .case-video) { border-radius: var(--r-card); }
+html :is(.format-title, .timeline-title, .approach-item-title, .price-col-title, .case-label, .channel-name, .tp-h3) { font-size: 18px; line-height: 25px; }
+html .form-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; line-height: 36px; }
+html .btn { font-size: 14px; }
+html .header-cta { font-size: 13.5px; }
+html :is(.timeline-chip, .review-tag, .badge-often, .prod-badge, .ch-go, .ch-kicker) { font-size: 13px; }
+html :is(.section-heading, .tp-h2, .prod-title, .result-title) { text-wrap: balance; }
+html :is(p, li) { text-wrap: pretty; }
+@media (max-width: 720px) {
+  html main .btn.prism { padding-left: 18px; padding-right: 18px; }
+  html main .price-actions { gap: 8px; } html main .price-actions .btn.prism { padding-left: 11px; padding-right: 11px; }
+  html .footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  html .footer-cols > :last-child { grid-column: 1 / -1; }
+  html .footer-cols a { overflow-wrap: anywhere; }
+}
