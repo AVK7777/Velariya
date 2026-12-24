@@ -16,7 +16,7 @@
 .tp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .tp-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
 .tp-box { border-radius: 18px; padding: 28px; }
-.tp-box p, .tp-steps p { color: var(--milk); font-size: 16px; line-height: 1.6; }
+.tp-box p { color: var(--milk); font-size: 16px; line-height: 1.6; }
 .tp-narrow > .tp-box { margin-top: 32px; }
 .tp-box p + p { margin-top: 14px; }
 .tp-box b { color: var(--gold); font-weight: 500; }
@@ -29,10 +29,6 @@
 .tp-after { margin: 28px auto 0; max-width: 620px; text-align: center; color: var(--milk); font-size: 17px; line-height: 1.6; }
 .tp-box p.tp-note, .tp-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
 .tp-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
-.tp-steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 28px; }
-.tp-steps li { counter-increment: s; position: relative; padding-left: 46px; }
-.tp-steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; font: 600 30px/1 var(--font-display); color: var(--gold); }
-.tp-steps .timeline-chip { margin-left: 12px; font-weight: 400; display: inline-block; }
 .tp .how-grid { margin-top: 40px; }
 .tp-quote { margin: 0; text-align: center; }
 .tp-quote p { font: italic 400 25px/1.45 var(--font-display); color: var(--gold-light); }
@@ -52,7 +48,6 @@
   .tp-media { aspect-ratio: 16 / 10; }
   .tp-section { padding: 38px 0; }
   .tp-box { padding: 24px 20px; }
-  .tp-steps .timeline-chip { margin-left: 8px; }
 }
 /* первый экран: кнопки видны сразу, текст не спорит с галактикой */
 .tp-hero h1.section-heading { font-size: 44px; line-height: 50px; }
@@ -79,8 +74,9 @@
 .tp-text p + p { margin-top: 14px; }
 .tp-sits { display: grid; gap: 24px; }
 .tp-sit .tp-h2 { text-wrap: balance; }
-.tp .tp-steps li > p:first-child { padding-top: 2px; }
 @media (min-width: 901px) {
   .tp-list-2 { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .tp-sit { display: grid; grid-template-columns: 1fr 1.7fr; gap: 48px; padding: 36px; }
 }
+/* Шкала «Как проходит»: те же стили, что на главной; отступ сверху не нужен, арка с видео встаёт по центру */
+.tp .how-grid .timeline { width: 100%; margin-top: 0; }
