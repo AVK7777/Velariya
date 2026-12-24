@@ -66,8 +66,9 @@
 @media (min-width: 641px) {
   .contacts-grid.channels-grid { grid-template-columns: repeat(6, 1fr); }
   .channels-grid .ch-tg, .channels-grid .ch-wa { grid-column: span 3; }
-  .channels-grid .ch-ig, .channels-grid .ch-fb { grid-column: span 3; min-height: 176px; }
+  .channels-grid .ch-ig, .channels-grid .ch-tt, .channels-grid .ch-fb { grid-column: span 2; min-height: 176px; }
 }
+@media (max-width: 640px) { .channels-grid .ch-fb { grid-column: 1 / -1; } }
 .ch-ig { background: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 78%, #4F5BD5 100%); box-shadow: 0 22px 40px -22px rgba(214, 41, 118, .9); }
 .ch-tt { background: linear-gradient(145deg, #1f1f1f 0%, #010101 100%); box-shadow: 0 22px 40px -22px rgba(254, 44, 85, .6); }
 .ch-fb { background: linear-gradient(145deg, #4A9BFF 0%, #1877F2 55%, #0E5FCC 100%); box-shadow: 0 22px 40px -22px rgba(24, 119, 242, .9); }
