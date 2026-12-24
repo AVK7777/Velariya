@@ -884,3 +884,11 @@ html .intro-section { padding-top: var(--sec-sub); padding-bottom: 56px; text-al
 .form-hint::after { content: ""; position: absolute; left: var(--arrow, 50%); top: 100%; margin: -6px 0 0 -6px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); }
 .form-hint.is-below::after { top: 0; }
 @media (prefers-reduced-motion: reduce) { .form-hint { transition: none; } }
+
+/* «Как проходит консультация»: арка с подписью по центру относительно пяти шагов.
+   Отступ от заголовка держит вся сетка, а не только список слева, иначе арка уезжает вверх. */
+.how-section .how-grid { margin-top: 64px; }
+.how-section .how-grid .timeline { margin-top: 0; }
+/* Два формата ответа (созвон убран 24.12, пока не готов) */
+.format-section .format-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { .format-section .format-grid { grid-template-columns: 1fr; } }
