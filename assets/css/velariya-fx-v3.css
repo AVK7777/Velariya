@@ -874,3 +874,13 @@ html .intro-section { padding-top: var(--sec-sub); padding-bottom: 56px; text-al
 @media (min-width: 1201px) and (max-width: 1340px) { .promo { height: 172px; } .promo-title { font-size: 17px; } .promo-tagline { font-size: 13px; } .promo-btn { padding: 0 9px; font-size: 12.5px; } }
 @media (min-width: 961px) and (max-width: 1200px) { .promo { width: 380px; height: 142px; } .promo-tarot { width: 40px; } }
 @media (min-width: 961px) and (max-height: 700px), (min-width: 961px) and (max-width: 1200px) { .promo-body { padding-top: 10px; padding-bottom: 11px; } .promo-title { font-size: 17px; } .promo-tagline { font-size: 13px; } .promo-body .promo-price { font-size: 20px; } .promo-btn { min-height: 32px; } .promo-dots { bottom: 48px; } }
+
+/* Подсказки с примером в форме заявки (velariya-hints.js) */
+.form-hint { position: fixed; z-index: 900; left: 0; top: 0; max-width: 340px; padding: 12px 16px; border-radius: 14px; background: #f6ebdd; color: #2a1b18; font-size: 15px; line-height: 1.45; box-shadow: 0 12px 34px rgba(0, 0, 0, .45); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s; }
+.form-hint.is-on { opacity: 1; visibility: visible; transform: none; }
+.form-hint > span { display: block; }
+.form-hint > [hidden] { display: none; }
+.form-hint-ex { margin-top: 4px; color: #7d4a3f; font-style: italic; }
+.form-hint::after { content: ""; position: absolute; left: var(--arrow, 50%); top: 100%; margin: -6px 0 0 -6px; width: 12px; height: 12px; background: inherit; transform: rotate(45deg); }
+.form-hint.is-below::after { top: 0; }
+@media (prefers-reduced-motion: reduce) { .form-hint { transition: none; } }

@@ -3093,11 +3093,11 @@
           <form class="glass form-card" id="requestForm">
             <h3 class="form-title">Заявка</h3>
             <div class="form-row">
-              <input type="text" class="form-input ym-disable-keys" id="fName" placeholder="Как к вам обращаться *" aria-label="Как к вам обращаться" required>
-              <input type="text" class="form-input ym-disable-keys" id="fContact" placeholder="Telegram, WhatsApp или телефон *" aria-label="Telegram, WhatsApp или телефон" required>
+              <input type="text" class="form-input ym-disable-keys" id="fName" data-hint="Напишите имя, как к вам обращаться" data-hint-ex="Анна" placeholder="Как к вам обращаться *" aria-label="Как к вам обращаться" required>
+              <input type="text" class="form-input ym-disable-keys" id="fContact" data-hint="Оставьте один контакт, куда вам ответить" data-hint-ex="@anna или +7&nbsp;700&nbsp;000&nbsp;00&nbsp;00" placeholder="Telegram, WhatsApp или телефон *" aria-label="Telegram, WhatsApp или телефон" required>
             </div>
             <div class="form-group">
-              <select class="form-select" id="fTopic" aria-label="Тема консультации" required>
+              <select class="form-select" id="fTopic" data-hint="Нажмите и выберите одну тему из списка" data-hint-ex="Отношения" aria-label="Тема консультации" required>
                 <option value="" selected disabled>Выберите тему *</option>
                 <option value="Отношения">Отношения</option>
                 <option value="Самореализация">Самореализация</option>
@@ -3110,17 +3110,17 @@
               </select>
             </div>
             <div class="form-group">
-              <textarea class="form-textarea ym-disable-keys" id="fText" placeholder="Коротко о ситуации и ваша дата рождения" aria-label="Коротко о ситуации и ваша дата рождения"></textarea>
+              <textarea class="form-textarea ym-disable-keys" id="fText" data-hint="Опишите ситуацию в двух-трёх предложениях и добавьте дату рождения" data-hint-ex="Он снова написал после расставания. Хочу понять, чего хочу я сама. 14.03.1990" placeholder="Коротко о ситуации и ваша дата рождения" aria-label="Коротко о ситуации и ваша дата рождения"></textarea>
             </div>
-            <label class="checkbox-row">
+            <label class="checkbox-row" data-hint="Поставьте галочку: без согласия заявку не отправить">
               <input type="checkbox" required>
               <span>Я соглашаюсь на <a href="dokumenty/soglasie-pd.html">обработку персональных данных</a> и принимаю <a href="dokumenty/politika.html">политику конфиденциальности</a>.</span>
             </label>
-            <label class="checkbox-row">
+            <label class="checkbox-row" data-hint="По желанию: галочка нужна, только если хотите получать рассылку">
               <input type="checkbox">
               <span><a href="dokumenty/soglasie-rassylka.html">Согласна(-ен) получать рассылку и полезные материалы.</a></span>
             </label>
-            <button type="submit" class="btn form-submit">Отправить в Telegram</button>
+            <button type="submit" class="btn form-submit" data-hint="Нажмите, когда всё заполнено: откроется Telegram с готовым сообщением">Отправить в Telegram</button>
             <p class="form-status" role="status" hidden></p>
             <p class="form-note">Заявка уходит вам в мессенджер уже готовым сообщением — вы сами решаете, отправлять ли его. Оплата только после первого разговора.</p>
           </form>
@@ -3311,6 +3311,7 @@
   <script defer src="assets/js/velariya-fx-v3.js"></script>
   <script defer src="assets/js/velariya-sky.js"></script>
   <script defer src="assets/js/velariya-alive.js"></script>
+  <script defer src="assets/js/velariya-hints.js"></script>
   <script defer src="assets/js/velariya-promo.js"></script>
 </body>
 </html>
