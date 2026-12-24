@@ -3,19 +3,6 @@
    2) Дыхание кнопок: раз в несколько секунд одна видимая кнопка мягко «вдыхает».
    3) Эффект чтения (только мышь): при наведении слова текста плашки по очереди подсвечиваются. */
 (function () {
-  /* Анимация оплаты в «Стоимости»: каждый круг меняет счёт 25 000 ↔ 50 000 («Карта моего 2027 года») */
-  (function () {
-    var bill = document.querySelector('.pp-bill'); if (!bill) return;
-    var Q = function (c) { return document.querySelector(c); };
-    var V = [['Консультация VELARIYA · одна тема', '25 000 ₸'], ['VELARIYA · Карта моего 2027 года', '50 000 ₸']], k = 0;
-    bill.addEventListener('animationiteration', function (e) {
-      if (e.target !== bill) return;
-      k = 1 - k;
-      Q('.pp-for').textContent = V[k][0]; Q('.pp-sum').textContent = V[k][1]; Q('.pp-sum2').textContent = V[k][1];
-      var btn = Q('.pp-btn'); if (btn && btn.firstChild && btn.firstChild.nodeType === 3) btn.firstChild.nodeValue = 'Оплатить ' + V[k][1];
-    });
-  })();
-
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   function onScreen(el) {

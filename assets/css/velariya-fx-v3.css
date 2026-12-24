@@ -892,3 +892,28 @@ html .intro-section { padding-top: var(--sec-sub); padding-bottom: 56px; text-al
 /* Два формата ответа (созвон убран 24.12, пока не готов) */
 .format-section .format-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; }
 @media (max-width: 640px) { .format-section .format-grid { grid-template-columns: 1fr; } }
+
+/* Телефон: плашка-предложение — узкая полоса снизу, первый экран остаётся виден */
+@media (max-width: 720px) {
+  .promo { height: 174px; border-radius: 20px; background: rgba(27,18,20,.86); }
+  .promo-video { opacity: .5; } .promo-tint { background: linear-gradient(100deg, rgba(20,14,12,.5), rgba(20,14,12,.86) 45%); }
+  .promo-slide { align-items: stretch; }
+  .promo-tarot { width: 36px; top: 13px; left: 16px; border-radius: 5px; }
+  .promo-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; grid-template-rows: auto auto 1fr; padding: 12px 14px 24px 64px; }
+  .promo-title { grid-column: 1 / -1; padding-right: 36px; font-size: 17px; line-height: 20px; letter-spacing: .02em; }
+  .promo-tagline { margin-top: 6px !important; font-size: 13px; line-height: 18px; }
+  .promo-when { display: none; }
+  .promo-price { margin-top: 4px !important; font-size: 21px; white-space: nowrap; }
+  .promo-actions { grid-column: 1 / -1; align-self: end; gap: 8px; margin: 0 0 0 -50px; }
+  .promo-btn { min-height: 44px; font-size: 14px; white-space: nowrap; }
+  .promo-close { top: 2px; right: 2px; background: none; border-color: transparent; font-size: 24px; }
+  .promo-dots { bottom: 0; } .promo-dot { width: 26px; height: 20px; } .promo-dot::before { width: 6px; height: 6px; } .promo-dot[aria-current="true"]::before { width: 18px; }
+}
+@media (max-width: 380px) { .promo-body { padding-left: 14px; } .promo-actions { margin-left: 0; } .promo-title { font-size: 16px; } }
+
+/* Телефон: точки под каруселями крупнее для пальца, стрелки отдельной строкой над ними */
+@media (max-width: 720px) {
+  .reviews-ctrl { flex-wrap: wrap; row-gap: 10px; }
+  .reviews-ctrl .reviews-dots { order: 3; flex: 0 0 100%; justify-content: center; }
+  .reviews-ctrl .review-dot { width: 24px !important; height: 32px; padding: 12px 8px; flex: 0 1 auto; }
+}
