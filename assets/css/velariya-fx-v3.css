@@ -710,24 +710,35 @@ html { overflow-x: hidden; }
   .how-video { width: min(240px, 70vw); margin: 0 auto; }
 }
 
-/* === 24.12: Виктория крупно на первом экране, без подписи. Стоит перед галактикой и растворяется в фоне === */
-.hero-photo { position: absolute; z-index: 3; left: 50%; bottom: 0; height: 85%; transform: translateX(-50%); pointer-events: none; }
-.hero-photo img { display: block; height: 100%; width: auto; max-width: none; }
-.hero-photo img, .hero-photo-m img { -webkit-mask-image: linear-gradient(#000 52%, rgba(0,0,0,.55) 76%, transparent 98%); mask-image: linear-gradient(#000 52%, rgba(0,0,0,.55) 76%, transparent 98%); }
+/* === 24.12: Виктория на первом экране слева, фоном под текстом. Галактика и карты справа свободны === */
+.hero-photo { position: absolute; z-index: 0; left: max(-56px, calc(50vw - 800px)); bottom: 0; height: min(70vh, 660px); aspect-ratio: 652 / 732; pointer-events: none; }
+.hero-photo img { display: block; width: 100%; height: 100%; }
+.hero-photo img, .hero-photo-m img { filter: brightness(.94);
+  -webkit-mask-image: linear-gradient(#000 50%, rgba(0,0,0,.45) 74%, transparent 97%), linear-gradient(90deg, transparent, #000 14%, #000 66%, transparent 97%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(#000 50%, rgba(0,0,0,.45) 74%, transparent 97%), linear-gradient(90deg, transparent, #000 14%, #000 66%, transparent 97%); mask-composite: intersect; }
 .hero-photo-m { display: none; }
-@media (min-width: 721px) {
-  .hero-stage .hero-arch .tarot-1 { left: -58px; }
-  .hero-stage .hero-arch .tarot-2 { right: -92px; }
-  .hero-stage .hero-arch .tarot-3 { right: -78px; z-index: 4; }
+.hero-stage .hero-pin > .container { position: relative; z-index: 1; }
+@media (min-width: 1201px) {
+  .hero-stage .hero-pin > .container { max-width: 1300px; }
+  .hero-stage .hero-grid { grid-template-columns: 490px 1fr; gap: 70px; padding-left: clamp(230px, 21vw, 300px); }
+  .hero-stage .hero-arch { max-width: 380px; }
+  .hero-stage .hero-arch .tarot-1 { left: -36px; } .hero-stage .hero-arch .tarot-2, .hero-stage .hero-arch .tarot-3 { right: -44px; }
 }
-@media (min-width: 961px) and (max-width: 1200px) {
-  .hero-stage .hero-arch .tarot-1 { left: -50px; } .hero-stage .hero-arch .tarot-2, .hero-stage .hero-arch .tarot-3 { right: -50px; }
+@media (min-width: 1201px) and (max-width: 1320px) {
+  .hero-stage .hero-grid { grid-template-columns: 470px 1fr; gap: 56px; padding-left: 226px; }
+  .hero-photo { left: -92px; height: min(66vh, 480px); }
+  .hero-stage .hero-arch .tarot-1 { left: -30px; } .hero-stage .hero-arch .tarot-2, .hero-stage .hero-arch .tarot-3 { right: -14px; }
+}
+@media (min-width: 961px) { .hero-stage .hero-candle { width: 74px; left: 12px; } }
+@media (min-width: 961px) and (max-width: 1200px) { .hero-photo { display: none; } }
+@media (min-width: 721px) and (max-width: 960px) {
+  .hero-photo { left: auto; right: -40px; bottom: auto; top: 70px; height: 440px; }
+  .hero-stage .hero-torch { display: none; }
 }
 @media (max-width: 720px) {
   .hero-photo { display: none; }
-  .hero-photo-m { display: block; position: absolute; z-index: 0; top: 0; left: 50%; width: min(92vw, 400px); transform: translateX(-44%); pointer-events: none; }
+  .hero-photo-m { display: block; position: absolute; z-index: 0; top: -6px; left: 50%; width: min(84vw, 360px); transform: translateX(-40%); pointer-events: none; }
   .hero-photo-m img { display: block; width: 100%; height: auto; }
-  .hero-stage .hero-pin > .container { position: relative; z-index: 1; }
   .hero-stage .hero-copy { display: flex; flex-direction: column; padding-top: min(54vw, 236px); }
   .hero-stage .hero-copy > * { order: 3; }
   .hero-stage .hero-copy > .hero-wordmark-wrap, .hero-stage .hero-copy > .hero-tagline { order: 1; }
