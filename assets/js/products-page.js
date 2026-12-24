@@ -13,7 +13,7 @@
   grid.innerHTML = P.map(function (p) {
     var soon = p.status === 'soon';
     var price = p.price ? esc(p.price) + (p.priceNote ? '<small>· ' + esc(p.priceNote) + '</small>' : '') : (soon ? '' : '<small style="margin:0">' + esc(p.priceNote || 'цена по запросу') + '</small>');
-    return '<article class="prod-card glass reveal-item' + (soon ? ' is-soon' : '') + '" data-cat="' + esc(p.cat) + '" data-id="' + esc(p.id) + '" id="' + esc(p.id) + '"' + (soon ? '' : ' tabindex="0" role="button"') + '>' +
+    return '<div class="prod-card glass reveal-item' + (soon ? ' is-soon' : '') + '" data-cat="' + esc(p.cat) + '" data-id="' + esc(p.id) + '" id="' + esc(p.id) + '"' + (soon ? '' : ' tabindex="0" role="button"') + '>' +
       (p.video ? '<video class="prod-video"' + (p.videoPos ? ' style="object-position:' + esc(p.videoPos) + '"' : '') + ' data-src="' + esc(p.video) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '') +
       '<span class="prod-tint" aria-hidden="true"></span>' +
       (p.card ? '<img class="prod-tarot" src="' + esc(p.card) + '" alt="" loading="lazy">' : '') +
@@ -24,7 +24,7 @@
         '<p class="prod-tagline">' + esc(p.tagline) + '</p>' +
         (p.when ? '<p class="prod-when">' + esc(p.when) + '</p>' : '') +
         (soon ? '' : '<div class="prod-foot"><span class="prod-price">' + price + '</span><span class="prod-more">' + (p.go ? 'Перейти' : 'Подробнее') + '</span></div>') +
-      '</div></article>';
+      '</div></div>';
   }).join('');
 
   // Фильтры по категориям (показываем только те, где есть продукты)
@@ -101,6 +101,7 @@
     if (history.replaceState) history.replaceState(null, '', '#' + id);
   }
   function close() { modal.classList.remove('open'); document.body.classList.remove('modal-open'); if (history.replaceState) history.replaceState(null, '', location.pathname); }
+  window.VELARIYA_openProduct = open; // нужно плашке «горячее предложение»
   grid.addEventListener('click', function (e) { var c = e.target.closest('.prod-card'); if (c) open(c.getAttribute('data-id')); });
   grid.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { var c = e.target.closest('.prod-card'); if (c) { e.preventDefault(); open(c.getAttribute('data-id')); } } });
   modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) close(); });

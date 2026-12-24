@@ -52,7 +52,7 @@
   wake();
 
   /* 2. Дыхание кнопок: аура расходится кругами, как у «Открыть пример»; по одной кнопке по кругу */
-  var BTN = '.header-nav a, .btn, .channel-card, .mobile-float-cta, .topic-link, .review-shot, .prod-chip';
+  var BTN = '.header-nav a, .btn, .channel-card, .mobile-float-cta.is-shown .mcta-btn, .topic-link, .review-shot, .prod-chip';
   // Кнопки записи (Telegram / WhatsApp / «Написать») дышат через раз, остальные — между ними.
   // Дыхание идёт и в режиме завлечения.
   var bIdx = 0, cIdx = 0, tick = 0;
@@ -71,7 +71,7 @@
      пока мышь не остановится на другом абзаце. */
   if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
   // абзац = ближайший к тексту под мышью «блочный» элемент (p, div, заголовок, кнопка-вопрос…)
-  var SKIP = 'a, button:not(.faq-btn), .btn, .channel-card, .mobile-float-cta, .header-nav, input, textarea, select, svg, video, .prod-chip, .review-shot';
+  var SKIP = '.promo, a, button:not(.faq-btn), .btn, .channel-card, .mobile-float-cta, .header-nav, input, textarea, select, svg, video, .prod-chip, .review-shot';
   function isInline(el) { var d = getComputedStyle(el).display; return d === 'inline' || d === 'contents'; }
   function blockOf(el) {
     while (el && el !== document.body && el.nodeType === 1 && isInline(el)) el = el.parentElement;

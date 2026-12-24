@@ -22,6 +22,7 @@
    steps     — список: как проходит
    sections  — разделы окна «Подробнее» (вместо includes/steps), см. «Карта моего 2027 года»
    priceBottom — подпись к цене внизу окна
+   promo     — показывать в выезжающей плашке на главной: true (всегда) или { from, to } (даты включительно)
    hidden    — true = не показывать на сайте (продукт отложен)
    draft     — true = текст черновой, ждёт правки Вики (на сайте пометка)
    ============================================================ */
@@ -36,6 +37,7 @@ window.VELARIYA_CATEGORIES = [
 window.VELARIYA_PRODUCTS = [
   {
     id: 'situaciya',
+    promo: true,
     cat: 'taro',
     status: 'active',
     title: 'Консультация по вашей ситуации',
@@ -62,6 +64,7 @@ window.VELARIYA_PRODUCTS = [
   },
   {
     id: 'karta-goda',
+    promo: { from: '2026-12-24', to: '2027-01-19' },
     cat: 'taro',
     status: 'active',
     title: 'Карта моего 2027 года',

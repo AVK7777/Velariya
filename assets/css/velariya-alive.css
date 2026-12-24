@@ -10,7 +10,7 @@
 /* 2. Дыхание кнопок: как плюсик «Открыть пример» — аура расходится кругом и тает.
    --aura-base сохраняет собственную тень кнопки */
 .btn-breathe { animation: btnAura 2.4s ease-out; }
-.btn-primary.btn-breathe, .mobile-float-cta.btn-breathe { --aura-base: var(--glow-rose, 0 0 0 0 transparent); }
+.btn-primary.btn-breathe, .mcta-btn.btn-breathe { --aura-base: var(--glow-rose, 0 0 0 0 transparent); }
 @keyframes btnAura {
   0%   { box-shadow: var(--aura-base, 0 0 0 0 transparent), 0 0 0 0 rgba(243,227,195,.7); }
   70%  { box-shadow: var(--aura-base, 0 0 0 0 transparent), 0 0 0 18px rgba(243,227,195,0); }
@@ -66,9 +66,8 @@
 @media (min-width: 641px) {
   .contacts-grid.channels-grid { grid-template-columns: repeat(6, 1fr); }
   .channels-grid .ch-tg, .channels-grid .ch-wa { grid-column: span 3; }
-  .channels-grid .ch-ig, .channels-grid .ch-tt, .channels-grid .ch-fb { grid-column: span 2; min-height: 176px; }
+  .channels-grid .ch-ig, .channels-grid .ch-fb { grid-column: span 3; min-height: 176px; }
 }
-@media (max-width: 640px) { .channels-grid .ch-fb { grid-column: 1 / -1; min-height: 0; } }
 .ch-ig { background: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 55%, #962FBF 78%, #4F5BD5 100%); box-shadow: 0 22px 40px -22px rgba(214, 41, 118, .9); }
 .ch-tt { background: linear-gradient(145deg, #1f1f1f 0%, #010101 100%); box-shadow: 0 22px 40px -22px rgba(254, 44, 85, .6); }
 .ch-fb { background: linear-gradient(145deg, #4A9BFF 0%, #1877F2 55%, #0E5FCC 100%); box-shadow: 0 22px 40px -22px rgba(24, 119, 242, .9); }

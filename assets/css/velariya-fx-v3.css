@@ -292,7 +292,7 @@ html { overflow-x: hidden; }
 .ch-avatar--sm { width: 72px; height: 72px; }
 .ch-avatar--sm img { box-shadow: 0 0 0 3px #fff, 0 10px 20px -10px rgba(0,0,0,.45); }
 .ch-yt .ch-text { padding-top: 30px; }
-.ch-yt .ch-go { margin: 30px 0 0 auto; padding: 0; color: #FF0000; white-space: nowrap; }
+.ch-yt .ch-go { margin: 30px 0 0 auto; padding: 0; color: #FF9A8F; white-space: nowrap; }
 .ch-yt-logo { width: 18px; height: 18px; }
 @media (max-width: 560px) {
   .channels-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -623,3 +623,89 @@ html { overflow-x: hidden; }
 /* Раскрытый пример консультации и ответы в «Частых вопросах» помещаются целиком */
 .case-card.open .case-body { max-height: 3000px; }
 .faq-item.open .faq-answer, .faq-item.active .faq-answer { max-height: 1200px; }
+
+/* ===================== Правки 24.12 по повторному аудиту ===================== */
+/* Виктория на первом экране */
+.hero-person { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+.hero-person img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(212,180,131,.75); box-shadow: 0 10px 30px -10px rgba(0,0,0,.7); flex-shrink: 0; }
+.hero-person p { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.hero-person b { font: 500 21px/1.2 var(--font-display); color: var(--gold-light); letter-spacing: .02em; }
+.hero-person span { font-size: 14px; color: var(--milk); opacity: .85; }
+.hero-person + .hero-lead { margin-top: 18px; }
+
+/* Полоса записи внизу экрана (телефон) */
+@media (max-width: 720px) {
+  .mobile-float-cta { display: flex; left: 0; right: 0; bottom: 0; height: auto; gap: 10px; border-radius: 0; background: rgba(20,14,12,.96);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(212,180,131,.28); box-shadow: 0 -14px 30px -16px rgba(0,0,0,.8); transform: translateY(100%); visibility: hidden; }
+  .mobile-float-cta.is-shown { visibility: visible; }
+  .mcta-btn { flex: 1; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 40px; font-size: 15px; font-weight: 500; color: var(--milk); text-decoration: none; border: 1px solid rgba(212,180,131,.45); }
+  .mcta-tg { flex: 1.7; background: #A9604F; border-color: transparent; color: #fff; }
+  .site-footer { padding-bottom: 40px; }
+  body.modal-open .mobile-float-cta { visibility: hidden; }
+
+  .hero-person { margin-top: 14px; gap: 14px; } .hero-person img { width: 68px; height: 68px; }
+  .hero-person b { font-size: 20px; }
+  .hero-stage .hero-actions { gap: 10px; flex-wrap: nowrap; margin-top: 18px; } .hero-stage .hero-actions .btn { padding-left: 20px; padding-right: 20px; }
+  .hero-stage .hero-price-row { margin-top: 18px; }
+
+  .is-clipped { max-height: 420px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+  .about-more.is-clipped { max-height: 230px; }
+  .clip-btn { display: block; margin: 14px auto 0; min-height: 48px; padding: 0 26px; border-radius: 40px; background: rgba(46,34,30,.8); border: 1px solid rgba(212,180,131,.5); color: var(--gold-light); font: 500 15px/1.3 var(--font-body); cursor: pointer; }
+}
+.cta-inline { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 44px; }
+
+/* Читаемость: ниже первого экрана галактика спокойнее, текст не спорит с ней */
+#skyCanvas { transition: opacity .6s ease; }
+.is-below-hero #skyCanvas { opacity: .5; }
+
+/* Мелочи: ник целиком, точки отзывов легче нажать */
+.ch-brand .channel-note { overflow-wrap: anywhere; }
+.review-dot { box-sizing: border-box; width: 24px !important; height: 24px; padding: 8px; margin: 0; background-clip: content-box; border-radius: 12px; } .review-dots, #reviewsDots { gap: 0 !important; }
+.form-status { margin-top: 14px; color: var(--gold-light); font-size: 16px; line-height: 1.5; }
+
+/* Плашка «горячее предложение» */
+.promo { position: fixed; z-index: 90; right: 4vw; top: 50%; width: min(460px, 42vw); height: min(600px, 78vh); border-radius: 24px; overflow: hidden; background: #1b1214;
+  border: 1px solid rgba(212,180,131,.55); box-shadow: 0 40px 90px -20px rgba(0,0,0,.85), 0 0 60px -10px rgba(212,180,131,.28);
+  opacity: 0; transform: translate(60px, -50%) scale(.96); transition: transform .8s cubic-bezier(.16,1,.3,1), opacity .5s ease; pointer-events: none; }
+.promo.is-open { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.promo-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; display: flex; align-items: flex-end; }
+.promo-slide.is-on { opacity: 1; }
+.promo-video, .promo-tint { position: absolute; inset: 0; width: 100%; height: 100%; } .promo-video { object-fit: cover; }
+.promo-tint { background: linear-gradient(180deg, rgba(14,10,9,.05) 0%, rgba(14,10,9,.35) 38%, rgba(20,14,12,.96) 78%); }
+.promo-tarot { position: absolute; top: 24px; left: 24px; width: 72px; border-radius: 7px; transform: rotate(-6deg); border: 1px solid rgba(212,180,131,.5); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.promo-body { position: relative; padding: 28px 28px 44px; width: 100%; }
+.promo-body p { margin: 0; }
+.promo-title { font: 500 34px/1.08 var(--font-display); letter-spacing: .03em; text-transform: uppercase; color: var(--gold-light); }
+.promo-tagline { margin-top: 8px !important; color: #fff; font-size: 16px; line-height: 1.4; }
+.promo-when { margin-top: 6px !important; color: var(--milk); font-size: 14px; line-height: 1.45; opacity: .9; }
+.promo-price { margin-top: 12px !important; font: 600 30px/1 var(--font-display); color: var(--gold-light); }
+.promo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.promo-btn { min-height: 48px; padding: 0 22px; border-radius: 40px; display: inline-flex; align-items: center; justify-content: center; font: 500 15px/1 var(--font-body); color: var(--milk); background: rgba(20,14,12,.55); border: 1px solid rgba(212,180,131,.55); text-decoration: none; cursor: pointer; }
+.promo-btn--main { background: #A9604F; border-color: transparent; color: #fff; }
+.promo-btn:hover { filter: brightness(1.12); }
+.promo-close { position: absolute; z-index: 3; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(14,10,9,.6); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.promo-dots { position: absolute; z-index: 3; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; }
+.promo-dot { width: 32px; height: 28px; background: none; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.promo-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(248,237,227,.4); transition: background .3s, width .3s; border-radius: 8px; }
+.promo-dot[aria-current="true"]::before { background: var(--gold); width: 22px; }
+.promo :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+@media (max-width: 960px) {
+  .promo { left: 10px; right: 10px; width: auto; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); height: 340px; transform: translateY(110%); }
+  .promo.is-open { transform: none; }
+  .promo-tarot { width: 50px; top: 16px; left: 18px; }
+  .promo-body { padding: 18px 18px 36px; } .promo-title { font-size: 25px; } .promo-tagline { font-size: 15px; margin-top: 4px !important; } .promo-price { font-size: 25px; margin-top: 8px !important; }
+  .promo-actions { flex-wrap: nowrap; margin-top: 12px; } .promo-btn { padding: 0 16px; font-size: 14px; } .promo-btn--main { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .promo, .promo-slide { transition: none; } }
+@media (max-width: 720px) { .hero-stage .hero-visual-col { margin-top: 34px; } }
+@media (max-width: 720px) { .review-dots, .reviews-dots { flex-wrap: nowrap !important; gap: 0 !important; } .review-dot { width: 19px !important; padding: 8px 5.5px; } }
+/* Невысокий экран ноутбука: цена и кнопки остаются на первом экране */
+@media (min-width: 961px) and (max-height: 800px) {
+  .hero-stage .hero-wordmark { font-size: clamp(56px, 7vw, 92px); line-height: 1; }
+  .hero-stage .hero-tagline { font-size: 24px; line-height: 28px; }
+  .hero-person { margin-top: 12px; } .hero-person img { width: 60px; height: 60px; }
+  .hero-stage .hero-lead { margin-top: 12px; font-size: 17px; line-height: 25px; }
+  .hero-stage .hero-text { margin-top: 8px; font-size: 14px; line-height: 21px; }
+  .hero-stage .hero-price-row { margin-top: 12px; } .hero-stage .hero-actions { margin-top: 12px; }
+}
+@media (max-width: 380px) { .promo-tarot { display: none; } .promo-btn { padding: 0 12px; font-size: 13px; white-space: nowrap; } }

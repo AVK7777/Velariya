@@ -270,26 +270,6 @@
     if (v && v.getAttribute('data-src')) { v.addEventListener('loadeddata', function () { card.classList.add('has-video'); }); }
   });
 
-  /* ---------- п. 6. Отсчёт цены ---------- */
-  var price = document.querySelector('.price-amount');
-  if (price && 'IntersectionObserver' in window && !reduce) {
-    var target = parseInt(price.textContent.replace(/\D/g, ''), 10) || 0;
-    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; };
-    var done = false;
-    var pio = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting || done) return;
-      done = true;
-      var t0 = performance.now();
-      var step = function (t) {
-        var k = clamp((t - t0) / 1400, 0, 1); k = 1 - Math.pow(1 - k, 4);
-        price.textContent = fmt(Math.round(target * k / 100) * 100);
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: .5 });
-    pio.observe(price);
-  }
-
   /* ---------- п. 10. Кнопки-призмы ---------- */
   var prisms = [].slice.call(document.querySelectorAll('.btn:not(.form-submit):not(#caseToggleBtn), .header-nav a'));
   prisms.forEach(function (el, idx) {
@@ -319,7 +299,7 @@
   });
 
   /* ---------- Плавающая кнопка ---------- */
-  // правка 11.12: кнопка «Написать» на телефоне появляется после первого экрана и прячется, когда рядом свои кнопки
+  // правка 24.12: на телефоне внизу полоса с кнопками; прячется, только когда рядом свои кнопки записи
   var fab = document.querySelector('.mobile-float-cta');
   var contacts = document.getElementById('kontakty');
   if (fab) {
@@ -329,32 +309,8 @@
         en.forEach(function (e) { if (e.isIntersecting) busy.add(e.target); else busy.delete(e.target); });
         onScroll();
       });
-      [].forEach.call(document.querySelectorAll('.price-actions, .form-card, .case-card .btn, .site-footer'), function (el) { bio.observe(el); });
+      [].forEach.call(document.querySelectorAll('.price-actions, .cta-inline, .form-card, .prod-back .btn, .site-footer'), function (el) { bio.observe(el); });
     }
-    /* правка 11.12 по аудиту: кнопка не должна закрывать текст. Проверяем, что лежит под местом кнопки:
-       если там заголовок, абзац, пункт списка или кнопка — прячем, пока не прокрутят дальше */
-    var TEXT_TAGS = /^(P|H1|H2|H3|H4|LI|A|BUTTON|SPAN|FIGCAPTION|LABEL|INPUT|SELECT|TEXTAREA|BLOCKQUOTE)$/;
-    var hasText = function (el) {
-      for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) return true;
-      return false;
-    };
-    var overText = function () {
-      var r = fab.getBoundingClientRect();
-      if (!r.width) return false;
-      var pad = 6, pts = [[r.left - pad, r.top - pad], [r.right + pad, r.top - pad], [r.left - pad, r.bottom + pad], [r.right + pad, r.bottom + pad], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
-      for (var i = 0; i < pts.length; i++) {
-        var list = document.elementsFromPoint(Math.max(0, Math.min(window.innerWidth - 1, pts[i][0])), Math.max(0, Math.min(window.innerHeight - 1, pts[i][1])));
-        for (var j = 0; j < list.length; j++) {
-          var el = list[j];
-          if (el === fab || fab.contains(el)) continue;
-          if (el.closest('.mobile-menu')) continue;
-          if (el.closest('button, a, [tabindex], .faq-item, .flip-card, .review-card')) return true; // и не на кнопках/карточках, которые нажимают
-          if ((TEXT_TAGS.test(el.tagName) && hasText(el)) || el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA') return true;
-          if (el.tagName === 'SECTION' || el.tagName === 'MAIN' || el.tagName === 'BODY') break;
-        }
-      }
-      return false;
-    };
     var fabTick = false;
     var onScroll = function () {
       if (fabTick) return; fabTick = true;
@@ -363,13 +319,24 @@
         var y = window.scrollY, vh = window.innerHeight;
         var heroEnd = stage ? stage.offsetTop + stage.offsetHeight - vh * .35 : vh;
         var nearContacts = contacts ? contacts.getBoundingClientRect().top < vh * .85 : false;
-        var ok = y > heroEnd && !nearContacts && busy.size === 0 && !overText();
+        var ok = y > heroEnd && !nearContacts && busy.size === 0;
         fab.classList.toggle('is-shown', ok);
+        document.documentElement.classList.toggle('is-below-hero', y > heroEnd);
       });
     };
     var settle;
     onScroll(); window.addEventListener('scroll', function () { onScroll(); clearTimeout(settle); settle = setTimeout(onScroll, 180); }, { passive: true });
   }
+
+  /* Телефон: длинные части «О VELARIYA» и «Обучение» свёрнуты, открываются кнопкой (правка 24.12) */
+  if (window.matchMedia('(max-width: 720px)').matches) [].forEach.call(document.querySelectorAll('[data-clip]'), function (el) {
+    el.classList.add('is-clipped');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'clip-btn'; b.textContent = el.getAttribute('data-clip'); b.setAttribute('aria-expanded', 'false');
+    var show = function () { el.classList.remove('is-clipped'); b.setAttribute('aria-expanded', 'true'); b.remove(); };
+    b.addEventListener('click', show);
+    el.addEventListener('focusin', function () { if (el.classList.contains('is-clipped')) show(); });
+    el.parentNode.insertBefore(b, el.nextSibling);
+  });
 
   /* Темы: видео ярче при наведении (компьютер) или когда карточка в центре экрана (телефон) */
   var flips = [].slice.call(document.querySelectorAll('.flip-card'));
@@ -430,8 +397,8 @@
   var real = [].slice.call(track.children).filter(function (c) { return c.classList.contains('review-card'); });
   var N = real.length; if (!N) return;
   var K = Math.min(3, N); // сколько клонов с каждой стороны (макс. карточек на экране)
-  real.slice(-K).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('is-clone'); track.insertBefore(k, track.firstChild); });
-  real.slice(0, K).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('is-clone'); track.appendChild(k); });
+  real.slice(-K).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('is-clone'); [].forEach.call(k.querySelectorAll('button, a'), function (b) { b.tabIndex = -1; }); track.insertBefore(k, track.firstChild); });
+  real.slice(0, K).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.classList.add('is-clone'); [].forEach.call(k.querySelectorAll('button, a'), function (b) { b.tabIndex = -1; }); track.appendChild(k); });
   // ролики в клонах подгружаем так же лениво, как в настоящих карточках
   var cio = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { v.pause(); } });
