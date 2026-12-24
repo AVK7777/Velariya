@@ -1,12 +1,12 @@
 /* VELARIYA · выезжающая плашка «горячее предложение» на главной (24.12.2026)
    Что показывать: поле promo в assets/js/products.js. Сезонные (с датами) идут первыми и сами пропадают после срока.
    Первый раз выезжает через 4 с на первом экране, предложение меняется раз в 9 с.
-   Убирается крестиком, клавишей Esc или прокруткой вниз. Потом выезжает снова, когда человек стоит на первом экране
-   и ничего не трогает: 6 с после возврата прокруткой, 20 с после крестика. */
+   Убирается крестиком, клавишей Esc или прокруткой вниз. Потом выезжает снова, пока человек на первом экране:
+   6 с после возврата прокруткой, 20 с после крестика. Движение мышки отсчёт не сбивает; щелчок и клавиша начинают его заново.
+   Если пришли по ссылке на раздел (#temy), ждёт, пока человек поднимется на первый экран. */
 (function () {
   var FIRST = 4000, BACK = 6000, AFTER_CLOSE = 20000, NEXT = 9000;
   var TG = 'https://t.me/viktoriya_knyazeva';
-  if (location.hash.length > 1) return;                     // пришли по ссылке на конкретный раздел
   var now = new Date();
   function live(p) {
     if (!p.promo || p.hidden || p.status !== 'active') return false;
@@ -50,7 +50,7 @@
   }
   function onKey(e) { if (e.key === 'Escape' && box) close(AFTER_CLOSE); else touch(); }
   function onScroll() { if (box) { if (scrollY > 120) close(BACK); } else arm(); }
-  function touch() { if (!box && wait !== FIRST) arm(); }           // повторный показ только когда человек ничего не трогает
+  function touch() { if (!box && wait !== FIRST) arm(); }           // щёлкнул или печатает — не перебиваем
   function busy() { return document.hidden || scrollY > 80 || document.querySelector('.prod-modal.open, .mobile-menu.open'); }
   function arm() { clearTimeout(waitT); if (scrollY > 80) return; waitT = setTimeout(function () { if (busy()) arm(); else open(); }, wait); }
   function open() {
@@ -73,6 +73,6 @@
   }
   addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('keydown', onKey);
-  ['mousemove', 'touchstart', 'click'].forEach(function (n) { addEventListener(n, touch, { passive: true }); });
-  if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
+  ['touchstart', 'click'].forEach(function (n) { addEventListener(n, touch, { passive: true }); });
+  arm();                                                    // не ждём полной загрузки: счётчик или видео могут грузиться долго
 })();
