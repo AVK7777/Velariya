@@ -102,3 +102,17 @@ body.modal-open { overflow: hidden; }
 .prod-modal h4.pm-big { margin: 34px 0 12px; padding-top: 26px; border-top: 1px solid var(--hairline); font: 500 26px/1.2 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--gold-light); text-wrap: balance; }
 .prod-modal .pm-p b { color: var(--gold-light); font-weight: 600; }
 .prod-modal h3 { text-wrap: balance; }
+
+/* Карусель консультаций (3 и больше карточек), стрелки и точки как у отзывов */
+.prod-track-wrap { overflow: hidden; touch-action: pan-y; margin: 0 -12px; padding: 12px; }
+.prod-track { --n: 3; --g: 24px; display: flex; gap: var(--g); transition: transform 450ms cubic-bezier(.22, 1, .36, 1); }
+.prod-track.no-anim { transition: none; }
+.prod-track .prod-card { flex: 0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); min-width: 0; min-height: 460px; padding: 26px; }
+.prod-track .prod-title { font-size: 27px; text-wrap: balance; }
+.prod-ctrl { margin-top: 14px; }
+@media (max-width: 960px) { .prod-track { --n: 2; --g: 18px; } }
+@media (max-width: 640px) { .prod-track { --n: 1; --g: 14px; } .prod-track .prod-card { min-height: 400px; } }
+@media (prefers-reduced-motion: reduce) { .prod-track { transition: none; } }
+a.prod-more { position: relative; text-decoration: none; }
+a.prod-more::after { content: ''; position: absolute; inset: -12px -10px; }
+.pm-page { margin-top: 18px; }

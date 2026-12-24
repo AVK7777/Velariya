@@ -67,3 +67,20 @@
   .tp-hero .tp-actions { gap: 10px; flex-wrap: nowrap; }
   .tp-hero .tp-actions .btn { padding-left: 16px; padding-right: 16px; white-space: nowrap; }
 }
+
+/* страницы консультаций (konsultacii.py) */
+.tp-lead + .tp-lead { margin-top: 12px; }
+.tp-when { margin-top: 8px; color: var(--gold-light); font-size: 15px; }
+.tp-after + .tp-three { margin-top: 32px; }
+.tp-section h2 + .tp-box { margin-top: 32px; }
+.tp-list-2 { margin-top: 0; }
+.tp-text { margin-top: 28px; }
+.tp-text p { color: var(--milk); font-size: 17px; line-height: 1.65; }
+.tp-text p + p { margin-top: 14px; }
+.tp-sits { display: grid; gap: 24px; }
+.tp-sit .tp-h2 { text-wrap: balance; }
+.tp .tp-steps li > p:first-child { padding-top: 2px; }
+@media (min-width: 901px) {
+  .tp-list-2 { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .tp-sit { display: grid; grid-template-columns: 1fr 1.7fr; gap: 48px; padding: 36px; }
+}

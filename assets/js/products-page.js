@@ -23,9 +23,56 @@
         '<h2 class="prod-title">' + esc(p.title) + (p.draft && !soon ? '<span class="prod-draft">черновик</span>' : '') + '</h2>' +
         '<p class="prod-tagline">' + esc(p.tagline) + '</p>' +
         (p.when ? '<p class="prod-when">' + esc(p.when) + '</p>' : '') +
-        (soon ? '' : '<div class="prod-foot"><span class="prod-price">' + price + '</span><span class="prod-more">' + (p.go ? 'Перейти' : 'Подробнее') + '</span></div>') +
+        (soon ? '' : '<div class="prod-foot"><span class="prod-price">' + price + '</span>' + (p.link ? '<a class="prod-more" href="' + esc(p.link) + '" aria-label="' + esc('Подробнее: ' + p.title) + '">Подробнее</a>' : '<span class="prod-more">' + (p.go ? 'Перейти' : 'Подробнее') + '</span>') + '</div>') +
       '</div></div>';
   }).join('');
+
+  // Три и больше консультаций — карусель по кругу, как в отзывах. Две и меньше стоят рядом.
+  // Набор карточек удвоен; при листании крайняя карточка переезжает в другой конец ленты.
+  if (P.length > 2) (function () {
+    var wrap = document.createElement('div'); wrap.className = 'prod-track-wrap';
+    grid.parentNode.insertBefore(wrap, grid); wrap.appendChild(grid);
+    grid.classList.add('prod-track');
+    [].slice.call(grid.children).forEach(function (c) {
+      var k = c.cloneNode(true);
+      k.removeAttribute('id'); k.removeAttribute('role'); k.tabIndex = -1; k.setAttribute('aria-hidden', 'true');
+      [].forEach.call(k.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
+      grid.appendChild(k);
+    });
+    var ctrl = document.createElement('div'); ctrl.className = 'reviews-ctrl prod-ctrl';
+    ctrl.innerHTML = '<button class="nav-circle rev-arrow" type="button" aria-label="Предыдущая консультация"></button><div class="reviews-dots"></div>' +
+      '<button class="nav-circle rev-arrow rev-next" type="button" aria-label="Следующая консультация"></button>';
+    wrap.parentNode.insertBefore(ctrl, wrap.nextSibling);
+    var dots = ctrl.querySelector('.reviews-dots'), N = P.length, cur = 0, busy = false;
+    P.forEach(function (p, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'review-dot'; b.setAttribute('aria-label', p.title);
+      b.addEventListener('click', function () { go((i - cur + N) % N); });
+      dots.appendChild(b);
+    });
+    function mark() { [].forEach.call(dots.children, function (d, i) { d.classList.toggle('active', i === cur); }); }
+    function shift(n) { return -n * (grid.children[1].offsetLeft - grid.children[0].offsetLeft); }
+    function set(n, anim) { grid.classList.toggle('no-anim', !anim); grid.style.transform = n ? 'translateX(' + shift(n) + 'px)' : 'none'; void grid.offsetWidth; }
+    function go(n) {
+      if (busy || !n) return; busy = true;
+      cur = (cur + n + N) % N; mark();
+      if (n < 0) { grid.insertBefore(grid.lastElementChild, grid.firstChild); set(1, false); set(0, true); }
+      else set(n, true);
+      setTimeout(function () {
+        for (var i = 0; i < n; i++) grid.appendChild(grid.firstElementChild);
+        set(0, false); busy = false;
+      }, 480);
+    }
+    var arrows = ctrl.querySelectorAll('.rev-arrow');
+    arrows[0].addEventListener('click', function () { go(-1); });
+    arrows[1].addEventListener('click', function () { go(1); });
+    var x0 = null;
+    wrap.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    wrap.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    });
+    mark();
+  })();
 
   // Фильтры по категориям (показываем только те, где есть продукты)
   if (filters) {
@@ -87,6 +134,7 @@
       '<p class="pm-tagline">' + esc(p.tagline) + '</p>' +
       (p.draft ? '<p class="pm-when" style="border-color:var(--rose);color:var(--rose)">Черновой текст, ждёт правки Виктории</p>' : '') +
       (p.sections ? priceHtml(p, p.priceNote) : '') +
+      (p.link ? '<p class="pm-page"><a href="' + esc(p.link) + '" class="btn btn-secondary">' + esc(p.linkText || 'Подробнее') + '</a></p>' : '') +
       '<div class="pm-about">' + paras(p.about, 'pm-p') + '</div>' +
       (p.sections ? sections(p.sections) :
         (p.when ? '<p class="pm-when">Когда: ' + esc(p.when) + '</p>' : '') +
@@ -103,8 +151,8 @@
   }
   function close() { modal.classList.remove('open'); document.body.classList.remove('modal-open'); if (history.replaceState) history.replaceState(null, '', location.pathname); }
   window.VELARIYA_openProduct = open; // нужно плашке «горячее предложение»
-  grid.addEventListener('click', function (e) { var c = e.target.closest('.prod-card'); if (c) open(c.getAttribute('data-id')); });
-  grid.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { var c = e.target.closest('.prod-card'); if (c) { e.preventDefault(); open(c.getAttribute('data-id')); } } });
+  grid.addEventListener('click', function (e) { if (e.target.closest('a')) return; var c = e.target.closest('.prod-card'); if (c) open(c.getAttribute('data-id')); });
+  grid.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) { var c = e.target.closest('.prod-card'); if (c) { e.preventDefault(); open(c.getAttribute('data-id')); } } });
   modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
   if (location.hash.length > 1) open(location.hash.slice(1));
