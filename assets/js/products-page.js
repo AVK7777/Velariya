@@ -69,10 +69,11 @@
   // Подробно о продукте
   var modal = document.getElementById('prodModal'), box = document.getElementById('prodModalContent');
   function md(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  function paras(x, cls) { return String(x || '').split('\n\n').filter(Boolean).map(function (t) { return '<p class="' + cls + '">' + md(t) + '</p>'; }).join(''); }
   function list(arr, tag) { return arr && arr.length ? '<' + tag + '>' + arr.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</' + tag + '>' : ''; }
   function sections(arr) {
     return (arr || []).map(function (s) {
-      return '<h4>' + esc(s.h) + '</h4>' + (s.p ? '<p class="pm-p">' + md(s.p) + '</p>' : '') + list(s.list, 'ul') + list(s.ol, 'ol') + (s.after ? '<p class="pm-p">' + md(s.after) + '</p>' : '');
+      return '<h4' + (s.big ? ' class="pm-big"' : '') + '>' + esc(s.h) + '</h4>' + paras(s.p, 'pm-p') + list(s.list, 'ul') + list(s.ol, 'ol') + (s.after ? '<p class="pm-p">' + md(s.after) + '</p>' : '');
     }).join('');
   }
   function priceHtml(p, note) { return '<div class="pm-price">' + (p.price ? '<b>' + esc(p.price) + '</b><span>' + esc(note || '') + '</span>' : '<span>' + esc(note || 'Цена по запросу') + '</span>') + '</div>'; }
@@ -86,7 +87,7 @@
       '<p class="pm-tagline">' + esc(p.tagline) + '</p>' +
       (p.draft ? '<p class="pm-when" style="border-color:var(--rose);color:var(--rose)">Черновой текст, ждёт правки Виктории</p>' : '') +
       (p.sections ? priceHtml(p, p.priceNote) : '') +
-      '<p class="pm-about">' + md(p.about) + '</p>' +
+      '<div class="pm-about">' + paras(p.about, 'pm-p') + '</div>' +
       (p.sections ? sections(p.sections) :
         (p.when ? '<p class="pm-when">Когда: ' + esc(p.when) + '</p>' : '') +
         (p.includes && p.includes.length ? '<h4>Что входит</h4>' + list(p.includes, 'ul') : '') +

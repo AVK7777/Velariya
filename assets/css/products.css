@@ -98,3 +98,7 @@ body.modal-open { overflow: hidden; }
 .prod-home .section-heading { margin-bottom: 40px; }
 .prod-home-more { margin-top: 34px; }
 @media (max-width: 860px) { .prod-home { padding: 60px 0 20px; } .prod-home .section-heading { font-size: 34px; line-height: 40px; margin-bottom: 28px; } }
+
+.prod-modal h4.pm-big { margin: 34px 0 12px; padding-top: 26px; border-top: 1px solid var(--hairline); font: 500 26px/1.2 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--gold-light); text-wrap: balance; }
+.prod-modal .pm-p b { color: var(--gold-light); font-weight: 600; }
+.prod-modal h3 { text-wrap: balance; }
