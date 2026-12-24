@@ -2048,6 +2048,20 @@
   <link rel="stylesheet" href="assets/css/products.css">
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
+    // Свои визиты не считаем: ссылка с ?svoi=1 запоминает этот браузер, ?svoi=0 возвращает учёт
+    var velSvoi = false;
+    try {
+      var velQ = /[?&]svoi=([01])/.exec(location.search);
+      if (velQ) { if (velQ[1] === '1') localStorage.setItem('velariya-svoi', '1'); else localStorage.removeItem('velariya-svoi'); }
+      velSvoi = localStorage.getItem('velariya-svoi') === '1';
+      if (velQ) document.addEventListener('DOMContentLoaded', function () {
+        var d = document.createElement('div'); d.setAttribute('role', 'status');
+        d.style.cssText = 'position:fixed;z-index:9999;left:50%;top:90px;transform:translateX(-50%);width:min(440px,90vw);box-sizing:border-box;padding:18px 22px;border-radius:16px;background:#F8EDE3;color:#2B201C;font:500 17px/1.45 Montserrat,sans-serif;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)';
+        d.textContent = velSvoi ? 'Готово: Метрика больше не считает визиты из этого браузера.' : 'Метрика снова считает визиты из этого браузера.';
+        document.body.appendChild(d); setTimeout(function () { d.remove(); }, 12000);
+      });
+    } catch (e) {}
+    if (!velSvoi) {
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
@@ -2056,6 +2070,7 @@
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115511375', 'ym');
 
     ym(115511375, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    }
   </script>
   <!-- /Yandex.Metrika counter -->
 </head>
