@@ -1,0 +1,75 @@
+/* VELARIYA · страницы под темы. Собираются скриптом build.py, общий стиль — как у «Консультаций». */
+.tp-hero { padding: 130px 0 20px; }
+.tp-crumbs { font-size: 14px; color: var(--muted); }
+.tp-crumbs a { color: var(--gold); }
+.tp-draft { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 8px; background: var(--rose); color: #2B201C; font-size: 14px; font-weight: 500; }
+.tp-hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; margin-top: 26px; }
+.tp-hero h1.section-heading { font-size: 52px; line-height: 58px; text-align: left; }
+.tp-lead { margin-top: 20px; font-size: 18px; line-height: 1.65; color: var(--milk); }
+.tp-price { margin-top: 18px; color: var(--muted); font-size: 15px; }
+.tp-price b { color: var(--gold-light); font: 600 26px/1 var(--font-display); margin-right: 8px; }
+.tp-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.tp-media { border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); aspect-ratio: 4 / 5; max-height: 480px; width: 100%; }
+.tp-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tp-section { padding: 56px 0; }
+.tp-narrow { max-width: 820px; }
+.tp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tp-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+.tp-box { border-radius: 18px; padding: 28px; }
+.tp-box p, .tp-steps p { color: var(--milk); font-size: 16px; line-height: 1.6; }
+.tp-narrow > .tp-box { margin-top: 32px; }
+.tp-box p + p { margin-top: 14px; }
+.tp-box b { color: var(--gold); font-weight: 500; }
+.tp-h2 { font: 500 28px/1.2 var(--font-display); color: var(--gold-light); }
+.tp-h3 { font-size: 18px; line-height: 1.35; font-weight: 500; color: var(--gold-light); margin-bottom: 8px; }
+.tp-list { list-style: none; margin-top: 18px; padding: 0; display: grid; gap: 13px; }
+.tp-list li { position: relative; padding-left: 22px; color: var(--milk); font-size: 16px; line-height: 1.55; }
+.tp-list li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 12px; top: 3px; }
+.tp-list-q li { font-style: italic; }
+.tp-after { margin: 28px auto 0; max-width: 620px; text-align: center; color: var(--milk); font-size: 17px; line-height: 1.6; }
+.tp-box p.tp-note, .tp-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.tp-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.tp-steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 28px; }
+.tp-steps li { counter-increment: s; position: relative; padding-left: 46px; }
+.tp-steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; font: 600 30px/1 var(--font-display); color: var(--gold); }
+.tp-steps .timeline-chip { margin-left: 12px; font-weight: 400; display: inline-block; }
+.tp .how-grid { margin-top: 40px; }
+.tp-quote { margin: 0; text-align: center; }
+.tp-quote p { font: italic 400 25px/1.45 var(--font-display); color: var(--gold-light); }
+.tp-quote cite { display: block; margin-top: 14px; font-style: normal; font-size: 14px; color: var(--muted); }
+.tp-faq { display: grid; gap: 14px; margin-top: 32px; }
+.tp-faq details { border-radius: 14px; padding: 0 22px; }
+.tp-faq summary { cursor: pointer; padding: 18px 34px 18px 0; position: relative; list-style: none; color: var(--milk); font-size: 17px; line-height: 1.4; }
+.tp-faq summary::-webkit-details-marker { display: none; }
+.tp-faq summary::after { content: '+'; position: absolute; right: 0; top: 14px; font-size: 24px; line-height: 1; color: var(--gold); }
+.tp-faq details[open] summary::after { content: '–'; }
+.tp-faq p { padding: 0 0 20px; color: var(--milk); font-size: 16px; line-height: 1.6; }
+.tp-final .tp-actions { justify-content: center; }
+.tp-others-title { margin-top: 64px; }
+.tp-others { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.tp-other { text-decoration: none; padding: 12px 20px; border-radius: 999px; color: var(--milk); font-size: 16px; }
+.tp-other:hover { border-color: var(--gold); }
+@media (max-width: 900px) {
+  .tp-hero { padding-top: 96px; }
+  .tp-hero-grid, .tp-two, .tp-three { grid-template-columns: 1fr; }
+  .tp-hero-grid { gap: 30px; }
+  .tp-hero h1.section-heading { font-size: 34px; line-height: 40px; }
+  .tp-lead { font-size: 17px; }
+  .tp-media { aspect-ratio: 16 / 10; }
+  .tp-section { padding: 38px 0; }
+  .tp-box { padding: 24px 20px; }
+  .tp-steps .timeline-chip { margin-left: 8px; }
+}
+/* первый экран: кнопки видны сразу, текст не спорит с галактикой */
+.tp-hero h1.section-heading { font-size: 44px; line-height: 50px; }
+.tp-hero-grid > div:first-child { position: relative; }
+.tp-hero-grid > div:first-child::before { content: ''; position: absolute; inset: -30px -40px; z-index: -1; background: radial-gradient(closest-side, rgba(20, 14, 12, .78), rgba(20, 14, 12, 0)); }
+.tp-media { max-height: 420px; }
+@media (min-width: 901px) { .tp-hero { padding-top: 104px; } .tp-hero-grid { margin-top: 14px; } }
+@media (max-width: 900px) {
+  .tp-hero { padding-top: 40px; }
+  .tp-hero-grid { margin-top: 18px; }
+  .tp-hero h1.section-heading { font-size: 30px; line-height: 36px; }
+  .tp-hero .tp-actions { gap: 10px; flex-wrap: nowrap; }
+  .tp-hero .tp-actions .btn { padding-left: 16px; padding-right: 16px; white-space: nowrap; }
+}
