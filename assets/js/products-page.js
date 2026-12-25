@@ -16,7 +16,7 @@
     return '<div class="prod-card glass reveal-item' + (soon ? ' is-soon' : '') + '" data-cat="' + esc(p.cat) + '" data-id="' + esc(p.id) + '" id="' + esc(p.id) + '"' + (soon ? '' : ' tabindex="0" role="button"') + '>' +
       (p.video ? '<video class="prod-video"' + (p.videoPos ? ' style="object-position:' + esc(p.videoPos) + '"' : '') + ' data-src="' + esc(p.video) + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '') +
       '<span class="prod-tint" aria-hidden="true"></span>' +
-      (p.card ? '<img class="prod-tarot" src="' + esc(p.card) + '" alt="" loading="lazy">' : '') +
+      (p.card ? '<img class="prod-tarot" src="' + esc(p.card) + '"' + (p.deck ? ' data-deck="' + esc(p.deck) + '"' : '') + ' alt="" loading="lazy">' : '') +
       (soon ? '<span class="prod-badge">скоро</span>' : '') +
       '<div class="prod-body">' +
         '<p class="prod-cat">' + esc(catName[p.cat] || '') + '</p>' +

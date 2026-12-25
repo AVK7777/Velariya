@@ -17,13 +17,13 @@
   if (!items.length) return;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
-  var box = null, cur = 0, waitT = null, nextT = null, held = false, wait = FIRST;
+  var seen = {}, box = null, cur = 0, waitT = null, nextT = null, held = false, wait = FIRST;
 
   function slide(p, i) {
     return '<div class="promo-slide' + (i ? '' : ' is-on') + '" data-i="' + i + '"' + (i ? ' inert' : '') + '>' +
       (p.video ? '<video class="promo-video" muted loop playsinline preload="none" data-src="' + esc(p.video) + '" poster="' + esc(p.video.replace(/\.mp4$/, '.jpg')) + '"' + (p.videoPos ? ' style="object-position:' + esc(p.videoPos) + '"' : '') + ' aria-hidden="true"></video>' : '') +
       '<span class="promo-tint" aria-hidden="true"></span>' +
-      (p.card ? '<img class="promo-tarot" src="' + esc(p.card) + '" alt="">' : '') +
+      (p.card ? '<img class="promo-tarot" src="' + esc(p.card) + '"' + (p.deck ? ' data-deck="' + esc(p.deck) + '"' : '') + ' alt="">' : '') +
       '<div class="promo-body"><p class="promo-title">' + esc(p.title) + '</p><p class="promo-tagline">' + esc(p.tagline) + '</p>' +
       (p.when ? '<p class="promo-when">' + esc(p.when) + '</p>' : '') +
       '<p class="promo-price">' + esc(p.price) + '</p>' +
@@ -32,6 +32,8 @@
   }
   function show(i) {
     cur = i;
+    var img = box.querySelectorAll('.promo-slide')[i].querySelector('.promo-tarot');
+    if (img && window.VELARIYA_nextCard) { if (seen[i]) window.VELARIYA_nextCard(img); seen[i] = true; }
     [].forEach.call(box.querySelectorAll('.promo-slide'), function (s, n) {
       var on = n === i, v = s.querySelector('video');
       s.classList.toggle('is-on', on); s.inert = !on;

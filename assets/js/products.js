@@ -17,6 +17,7 @@
    videoPos  — какую часть видео показывать ('50% 16%' = верх, видна голова)
    go        — если указано, карточка сразу ведёт на эту страницу (без окна «Подробнее»)
    card      — картинка карты Таро в углу (файл в assets/tarot/...), можно ''
+   deck      — колода, из которой карта в углу меняется сама: 'waite' или 'manara' (списки ниже)
    about     — 1–2 абзаца, что это
    includes  — список: что входит
    steps     — список: как проходит
@@ -35,6 +36,38 @@ window.VELARIYA_CATEGORIES = [
   { id: 'numer',  name: 'Нумерология' }
 ];
 
+// Колоды для смены карт на плашках.
+// waite: без Смерти, Дьявола, Башни, 10 Мечей и карт с обнажёнными фигурами.
+// manara: только карты, которые разрешила Вика (25.12). Другие карты Манары на сайт не добавлять.
+window.VELARIYA_DECKS = {
+  waite: [
+    '00-TheFool.webp', '01-TheMagician.webp', '02-TheHighPriestess.webp', '03-TheEmpress.webp',
+    '04-TheEmperor.webp', '05-TheHierophant.webp', '07-TheChariot.webp', '08-Strength.webp',
+    '09-TheHermit.webp', '10-WheelOfFortune.webp', '11-Justice.webp', '12-TheHangedMan.webp',
+    '14-Temperance.webp', '18-TheMoon.webp', 'Cups01.webp', 'Cups02.webp',
+    'Cups03.webp', 'Cups04.webp', 'Cups05.webp', 'Cups06.webp',
+    'Cups07.webp', 'Cups08.webp', 'Cups09.webp', 'Cups10.webp',
+    'Cups11.webp', 'Cups12.webp', 'Cups13.webp', 'Cups14.webp',
+    'Pentacles01.webp', 'Pentacles02.webp', 'Pentacles03.webp', 'Pentacles04.webp',
+    'Pentacles05.webp', 'Pentacles06.webp', 'Pentacles07.webp', 'Pentacles08.webp',
+    'Pentacles09.webp', 'Pentacles10.webp', 'Pentacles11.webp', 'Pentacles12.webp',
+    'Pentacles13.webp', 'Pentacles14.webp', 'Swords01.webp', 'Swords02.webp',
+    'Swords03.webp', 'Swords04.webp', 'Swords05.webp', 'Swords06.webp',
+    'Swords07.webp', 'Swords08.webp', 'Swords09.webp', 'Swords11.webp',
+    'Swords12.webp', 'Swords13.webp', 'Swords14.webp', 'Wands01.webp',
+    'Wands02.webp', 'Wands03.webp', 'Wands04.webp', 'Wands05.webp',
+    'Wands06.webp', 'Wands07.webp', 'Wands08.webp', 'Wands09.webp',
+    'Wands10.webp', 'Wands11.webp', 'Wands12.webp', 'Wands13.webp',
+    'Wands14.webp'
+  ].map(function (f) { return 'assets/tarot/' + f; }),
+  manara: [
+    'tuz-vozduha.webp', 'vsadnica-zemli.webp', 'luna.webp', 'vsadnica-vody.webp',
+    'korol-ognya.webp', 'bashnya.webp', 'desyatka-zemli.webp', 'sluga-vozduha.webp',
+    'otshelnik.webp', 'pravosudie.webp', 'vosmerka-vozduha.webp', 'korol-vody.webp',
+    'dvoyka-vozduha.webp', 'zvezda.webp', 'tuz-zemli.webp', 'durak.webp'
+  ].map(function (f) { return 'assets/manara/' + f; })
+};
+
 window.VELARIYA_PRODUCTS = [
   {
     id: 'situaciya',
@@ -49,6 +82,7 @@ window.VELARIYA_PRODUCTS = [
     video: 'assets/video/spravedlivost-v2.mp4',
     videoPos: '50% 16%',
     card: 'assets/tarot/11-Justice.webp',
+    deck: 'waite',
     about: 'Не быстрые ответы «да» или «нет», а разбор того, что происходит именно с вами: в отношениях, в выборе, в том, что повторяется.',
     includes: [
       'Разговор о вашей ситуации в переписке',
@@ -76,6 +110,7 @@ window.VELARIYA_PRODUCTS = [
     when: 'С 25 декабря по 19 января или за неделю до и после вашего дня рождения',
     video: 'assets/video/stock/karta-goda.mp4',
     card: 'assets/tarot/10-WheelOfFortune.webp',
+    deck: 'waite',
     about: 'Ваш год по 12 сферам жизни: деньги и работа, отношения, семья и дети, дом, поездки, вы сами. Вы заранее видите, где год даёт возможности, а где лучше быть внимательнее.',
     // Разделы окна «Подробнее». **текст** = жирный. list = список, ol = нумерованный.
     sections: [
@@ -136,7 +171,8 @@ window.VELARIYA_PRODUCTS = [
     priceBottom: 'PDF-файл и аудио.',
     when: '',
     video: 'assets/video/topics/otnosheniya.mp4',
-    card: 'assets/tarot/06-TheLovers.webp',
+    card: 'assets/manara/pravosudie.webp',
+    deck: 'manara',
     // Текст Вики 24.12, по её просьбе переведён на «вы». \n\n = новый абзац, big = крупный заголовок
     about: 'Когда-то вы были просто мужчиной и женщиной, которым хотелось проводить время вместе. Вы разговаривали, смеялись, строили планы, скучали друг по другу.\n\n' +
       'А потом появилась совместная жизнь. Обязанности, дети, деньги, работа, бытовые вопросы. И постепенно отношения стали совсем другими.\n\n' +

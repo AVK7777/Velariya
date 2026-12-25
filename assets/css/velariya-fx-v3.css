@@ -663,7 +663,7 @@ html { overflow-x: hidden; }
 .promo-slide.is-on { opacity: 1; }
 .promo-video, .promo-tint { position: absolute; inset: 0; width: 100%; height: 100%; } .promo-video { object-fit: cover; }
 .promo-tint { background: linear-gradient(180deg, rgba(14,10,9,.05) 0%, rgba(14,10,9,.35) 38%, rgba(20,14,12,.96) 78%); }
-.promo-tarot { position: absolute; top: 24px; left: 24px; width: 72px; border-radius: 7px; transform: rotate(-6deg); border: 1px solid rgba(212,180,131,.5); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.promo-tarot { position: absolute; top: 24px; left: 24px; width: 72px; border-radius: 7px; transform: rotate(-6deg); border: 1px solid rgba(212,180,131,.5); box-shadow: 0 10px 30px rgba(0,0,0,.5); transition: opacity .5s ease; }
 .promo-body { position: relative; padding: 28px 28px 44px; width: 100%; }
 .promo-body p { margin: 0; }
 .promo-title { font: 500 34px/1.08 var(--font-display); letter-spacing: .03em; text-transform: uppercase; color: var(--gold-light); }

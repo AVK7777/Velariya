@@ -31,7 +31,7 @@
 .prod-tarot {
   position: absolute; top: 24px; right: 24px; width: 74px; border-radius: 7px;
   box-shadow: 0 10px 30px rgba(0,0,0,.5); border: 1px solid rgba(212,180,131,.4);
-  transform: rotate(6deg); transition: transform .45s ease;
+  transform: rotate(6deg); transition: transform .45s ease, opacity .5s ease;
 }
 .prod-card:hover .prod-tarot { transform: rotate(0deg) translateY(-4px); }
 .prod-body { position: relative; z-index: 1; }
