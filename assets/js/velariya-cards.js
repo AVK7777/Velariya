@@ -33,6 +33,7 @@
     pre.src = src;
   }
   window.VELARIYA_nextCard = next;
+  window.VELARIYA_drawCard = draw;          // для трёх карт на первом экране
 
   function seen(img) {
     if (!img.offsetParent || img.closest('[inert]')) return false;

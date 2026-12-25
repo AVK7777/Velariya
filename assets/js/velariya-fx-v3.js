@@ -145,14 +145,18 @@
   } else { posters.forEach(setPoster); }
 
 
-  /* ---------- Карты Уэйта в первом экране: случайная карта из 78 при наведении ---------- */
-  var TAROT = [["00-TheFool.webp","The Fool"],["01-TheMagician.webp","The Magician"],["02-TheHighPriestess.webp","The High Priestess"],["03-TheEmpress.webp","The Empress"],["04-TheEmperor.webp","The Emperor"],["05-TheHierophant.webp","The Hierophant"],["06-TheLovers.webp","The Lovers"],["07-TheChariot.webp","The Chariot"],["08-Strength.webp","Strength"],["09-TheHermit.webp","The Hermit"],["10-WheelOfFortune.webp","Wheel of Fortune"],["11-Justice.webp","Justice"],["12-TheHangedMan.webp","The Hanged Man"],["13-Death.webp","Death"],["14-Temperance.webp","Temperance"],["15-TheDevil.webp","The Devil"],["16-TheTower.webp","The Tower"],["17-TheStar.webp","The Star"],["18-TheMoon.webp","The Moon"],["19-TheSun.webp","The Sun"],["20-Judgement.webp","Judgement"],["21-TheWorld.webp","The World"],["Wands01.webp","Ace of Wands"],["Wands02.webp","Two of Wands"],["Wands03.webp","Three of Wands"],["Wands04.webp","Four of Wands"],["Wands05.webp","Five of Wands"],["Wands06.webp","Six of Wands"],["Wands07.webp","Seven of Wands"],["Wands08.webp","Eight of Wands"],["Wands09.webp","Nine of Wands"],["Wands10.webp","Ten of Wands"],["Wands11.webp","Page of Wands"],["Wands12.webp","Knight of Wands"],["Wands13.webp","Queen of Wands"],["Wands14.webp","King of Wands"],["Cups01.webp","Ace of Cups"],["Cups02.webp","Two of Cups"],["Cups03.webp","Three of Cups"],["Cups04.webp","Four of Cups"],["Cups05.webp","Five of Cups"],["Cups06.webp","Six of Cups"],["Cups07.webp","Seven of Cups"],["Cups08.webp","Eight of Cups"],["Cups09.webp","Nine of Cups"],["Cups10.webp","Ten of Cups"],["Cups11.webp","Page of Cups"],["Cups12.webp","Knight of Cups"],["Cups13.webp","Queen of Cups"],["Cups14.webp","King of Cups"],["Swords01.webp","Ace of Swords"],["Swords02.webp","Two of Swords"],["Swords03.webp","Three of Swords"],["Swords04.webp","Four of Swords"],["Swords05.webp","Five of Swords"],["Swords06.webp","Six of Swords"],["Swords07.webp","Seven of Swords"],["Swords08.webp","Eight of Swords"],["Swords09.webp","Nine of Swords"],["Swords10.webp","Ten of Swords"],["Swords11.webp","Page of Swords"],["Swords12.webp","Knight of Swords"],["Swords13.webp","Queen of Swords"],["Swords14.webp","King of Swords"],["Pentacles01.webp","Ace of Pentacles"],["Pentacles02.webp","Two of Pentacles"],["Pentacles03.webp","Three of Pentacles"],["Pentacles04.webp","Four of Pentacles"],["Pentacles05.webp","Five of Pentacles"],["Pentacles06.webp","Six of Pentacles"],["Pentacles07.webp","Seven of Pentacles"],["Pentacles08.webp","Eight of Pentacles"],["Pentacles09.webp","Nine of Pentacles"],["Pentacles10.webp","Ten of Pentacles"],["Pentacles11.webp","Page of Pentacles"],["Pentacles12.webp","Knight of Pentacles"],["Pentacles13.webp","Queen of Pentacles"],["Pentacles14.webp","King of Pentacles"]];
+  /* ---------- Карты в первом экране: при наведении случайная из трёх колод (списки в products.js) ---------- */
+  var DECK_NAMES = { waite: 'Таро Уэйта', manara: 'Таро Манара', doors: '78 дверей' };
   var tarotBacks = [].slice.call(document.querySelectorAll('.tarot-back'));
   var shown = [];
   var pickCard = function () {
-    var k; do { k = Math.floor(Math.random() * TAROT.length); } while (shown.indexOf(k) !== -1);
-    shown.push(k); if (shown.length > 6) shown.shift();
-    return TAROT[k];
+    var names = Object.keys(DECK_NAMES), name, src, tries = 0;
+    do {
+      name = names[Math.floor(Math.random() * names.length)];
+      src = window.VELARIYA_drawCard ? window.VELARIYA_drawCard(name) : '';
+    } while (src && shown.indexOf(src) !== -1 && ++tries < 10);
+    shown.push(src); if (shown.length > 6) shown.shift();
+    return [src, DECK_NAMES[name]];
   };
   tarotBacks.forEach(function (tb) {
     var img = tb.querySelector('.tb-front img');
@@ -160,10 +164,11 @@
     var open = function () {
       if (tb.classList.contains('is-open')) return;
       var c = pickCard();
+      if (!c[0]) return;
       var go = function () { tb.classList.add('is-open'); };
       img.onload = go; img.onerror = go;
-      img.alt = 'Карта Таро Уэйта: ' + c[1];
-      img.src = 'assets/tarot/' + c[0];
+      img.alt = 'Карта из колоды «' + c[1] + '»';
+      img.src = c[0];
       if (img.complete && img.naturalWidth) go();
     };
     var close = function () { tb.classList.remove('is-open'); };

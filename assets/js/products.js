@@ -16,8 +16,8 @@
    video     — фон карточки (файл в assets/video/...), можно ''
    videoPos  — какую часть видео показывать ('50% 16%' = верх, видна голова)
    go        — если указано, карточка сразу ведёт на эту страницу (без окна «Подробнее»)
-   card      — картинка карты Таро в углу (файл в assets/tarot/...), можно ''
-   deck      — колода, из которой карта в углу меняется сама: 'waite' или 'manara' (списки ниже)
+   card      — картинка карты Таро в углу (путь к файлу), можно ''
+   deck      — колода, из которой карта в углу меняется сама: 'waite', 'doors' или 'manara' (списки ниже)
    about     — 1–2 абзаца, что это
    includes  — список: что входит
    steps     — список: как проходит
@@ -60,6 +60,26 @@ window.VELARIYA_DECKS = {
     'Wands10.webp', 'Wands11.webp', 'Wands12.webp', 'Wands13.webp',
     'Wands14.webp'
   ].map(function (f) { return 'assets/tarot/' + f; }),
+  // doors («78 дверей»): без Смерти, Дьявола, Башни, 10 и 8 Мечей, Звезды, Солнца, Суда, Мира, туза и 3 Кубков.
+  doors: [
+    'zhezly-01.webp', 'zhezly-02.webp', 'zhezly-03.webp', 'zhezly-04.webp',
+    'zhezly-05.webp', 'zhezly-06.webp', 'zhezly-07.webp', 'zhezly-08.webp',
+    'zhezly-09.webp', 'zhezly-10.webp', 'zhezly-11.webp', 'zhezly-12.webp',
+    'zhezly-13.webp', 'zhezly-14.webp', 'kubki-02.webp', 'kubki-04.webp',
+    'kubki-05.webp', 'kubki-06.webp', 'kubki-07.webp', 'kubki-08.webp',
+    'kubki-09.webp', 'kubki-10.webp', 'kubki-11.webp', 'kubki-12.webp',
+    'kubki-13.webp', 'kubki-14.webp', 'mechi-01.webp', 'mechi-02.webp',
+    'mechi-03.webp', 'mechi-04.webp', 'mechi-05.webp', 'mechi-06.webp',
+    'mechi-07.webp', 'mechi-09.webp', 'mechi-11.webp', 'mechi-12.webp',
+    'mechi-13.webp', 'mechi-14.webp', 'pentakli-01.webp', 'pentakli-02.webp',
+    'pentakli-03.webp', 'pentakli-04.webp', 'pentakli-05.webp', 'pentakli-06.webp',
+    'pentakli-07.webp', 'pentakli-08.webp', 'pentakli-09.webp', 'pentakli-10.webp',
+    'pentakli-11.webp', 'pentakli-12.webp', 'pentakli-13.webp', 'pentakli-14.webp',
+    'arkan-00.webp', 'arkan-01.webp', 'arkan-02.webp', 'arkan-03.webp',
+    'arkan-04.webp', 'arkan-05.webp', 'arkan-06.webp', 'arkan-07.webp',
+    'arkan-08.webp', 'arkan-09.webp', 'arkan-10.webp', 'arkan-11.webp',
+    'arkan-12.webp', 'arkan-14.webp', 'arkan-18.webp'
+  ].map(function (f) { return 'assets/dveri/' + f; }),
   manara: [
     'tuz-vozduha.webp', 'vsadnica-zemli.webp', 'luna.webp', 'vsadnica-vody.webp',
     'korol-ognya.webp', 'bashnya.webp', 'desyatka-zemli.webp', 'sluga-vozduha.webp',
@@ -109,8 +129,8 @@ window.VELARIYA_PRODUCTS = [
     priceBottom: 'Все 12 сфер, PDF-файл и аудио по каждой сфере.',
     when: 'С 25 декабря по 19 января или за неделю до и после вашего дня рождения',
     video: 'assets/video/stock/karta-goda.mp4',
-    card: 'assets/tarot/10-WheelOfFortune.webp',
-    deck: 'waite',
+    card: 'assets/dveri/arkan-10.webp',
+    deck: 'doors',
     about: 'Ваш год по 12 сферам жизни: деньги и работа, отношения, семья и дети, дом, поездки, вы сами. Вы заранее видите, где год даёт возможности, а где лучше быть внимательнее.',
     // Разделы окна «Подробнее». **текст** = жирный. list = список, ol = нумерованный.
     sections: [
